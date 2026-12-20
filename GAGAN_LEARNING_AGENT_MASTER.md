@@ -178,55 +178,9 @@ The user explicitly deleted **Gagan Learning Agent Secure** during troubleshooti
 - App name shown: `Gagan Learning Agent`.
 - OAuth discovery passed and `mcp:access` scope was detected.
 - Login page opened.
-- After password submission, the flow failed with:
-  `This authorization was not started in this browser`
-- Plugin Settings showed Connect disabled / settings sometimes failed to load.
-- A subsequent assistant diagnosis identified that the consent form needed stronger browser binding and that the old authorization flow should be restarted fresh.
-- Do not reuse stale OAuth state, authorization URLs, or expired consent handles. Always begin with a fresh Connect flow.
-
-### Secure app recreation
-
-- A new app name was chosen: `Gagan Learning Agent Secure`.
-- Description used in the current form: `Personal learning, memory and skill management agent`.
-- Server URL: `https://gagan-learning-agent-mcp.gaganbabug5robotics.workers.dev/mcp`
-- Authentication: OAuth.
-- The user said the “Add custom MCP” option is the correct path and asked the assistant to fill the form and deeply analyze the backend before proceeding.
-- The custom MCP form was opened in the ChatGPT UI through Box.
-- A screenshot showed the Name, Description, Server URL, and Authentication fields. The form was populated with the above values.
-- **Important:** The assistant has not verified clicking “Create as a plugin” or completion of app creation. Do not say it is installed/created until the UI confirms it.
-- Do not confuse marketplace “Add” with the custom MCP server flow. User explicitly corrected that “Add custom MCP” is the correct control.
-
-## 8. Verified backend test results
-
-Most recent backend tests performed in the Box workspace on 2026-12-21:
-
-| Test | Result | Interpretation |
-|---|---|---|
-| `GET /health` | HTTP 200 | Worker responds; reports OAuth 2.1 |
-| `GET /.well-known/oauth-authorization-server` | HTTP 200 | OAuth metadata available |
-| `GET /.well-known/oauth-protected-resource` | HTTP 404 | Expected metadata is at the resource-specific path, not this root path |
-| `GET /.well-known/oauth-protected-resource/mcp` | HTTP 200 | Correct protected-resource metadata is available |
-| `GET /mcp` without bearer token | HTTP 401 | Expected OAuth protection; `WWW-Authenticate` points to resource metadata |
-| TypeScript `npm run typecheck` | Passed | Source type-checks |
-| Wrong password submission (prior test) | HTTP 401 | Rejected |
-| Wrong Origin (prior test) | HTTP 403 | Rejected |
-| Malformed/invalid consent handle (prior test) | HTTP 400 | Rejected |
-| Authorization GET synthetic OAuth request (prior test) | HTTP 200 | Consent page rendered |
-| Consent page cookie | `Set-Cookie` present in latest code | HMAC browser-binding mechanism now implemented |
-| ChatGPT client metadata document | Fetched successfully in earlier test | Client metadata URL reachable |
-
-OAuth authorization-server metadata reported:
-- issuer: Worker base URL
-- authorization endpoint: `/authorize`
-- token endpoint: `/oauth/token`
-- registration endpoint: `/oauth/register`
-- scopes: `mcp:access`, `offline_access`
-- response type: `code`
-- grant types: `authorization_code`, `refresh_token`
-- PKCE method: `S256`
-- client ID metadata document supported: `true`
-
-Protected-resource metadata at `/.well-known/oauth-protected-resource/mcp` reported the resource `/mcp`, the Worker as authorization server, `mcp:access` scope, and bearer header support.
+- Afte
+[... 3181 bytes omitted ...]
+thorization server, `mcp:access` scope, and bearer header support.
 
 ### Not yet verified
 
@@ -456,15 +410,98 @@ The user wants project continuity across chats: every relevant task, action, tes
 - **Pending verification:** Files have not yet been uploaded; verify each path on GitHub after upload.
 - **Operating rule:** At every meaningful project milestone, append a dated entry and update the current pending checklist. Preserve old results and do not store secrets.
 
-
 ---
 
-## 17. GitHub publication and continuity setup — 2026-12-21
+## 17. Mandatory step-by-step execution and goal-distance tracking — 2026-12-21
 
-- **Verified:** Created private GitHub repository `gaganbabug5robotics/plugin` at https://github.com/gaganbabug5robotics/plugin.
-- - **Verified:** Uploaded `GAGAN_LEARNING_AGENT_MASTER.md`, `START_HERE.txt`, and `GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md` to the `main` branch in one commit: `6a80e2fe5dc63f0a9024c80b902e2fb6f56ebafc`.
-  - - **Verified:** GitHub file pages opened successfully for all three files. Master file showed 457 lines / 25.5 KB; START_HERE showed 21 lines / 1.82 KB; addendum showed 72 lines / 4.77 KB.
-    - - **Verified:** `START_HERE.txt` now contains the repository URL and exact Master File URL.
-      - - **Superseded:** The addendum's earlier statements that no repository had been selected and that files were still pending upload are historical status at the time it was drafted; the repository is now created and all three files are uploaded.
-        - - **Pending:** Test a future new chat by pasting `START_HERE.txt` and confirming that the private GitHub file can be accessed through an authorized GitHub connection or by attaching the file. A private repository is not publicly readable; the assistant must have authenticated GitHub access to fetch it.
-          - - **Operating reminder:** Every meaningful project chat/task must be captured in the Master File, including failures, gaps, decisions, exact evidence, and next steps. At the end of each meaningful work session, append a dated progress entry and commit the updated file. This is an explicit per-session action, not an automatic background process.
+### 17.1 Current primary goal — OAuth must work
+
+The active primary objective is to make the ChatGPT custom MCP OAuth connection work end-to-end. **OAuth is NOT currently verified as working.** Do not describe the integration as complete merely because the Worker health endpoint, OAuth metadata, consent page, or custom-app form works.
+
+End-to-end OAuth/MCP success requires observed evidence for all of these stages:
+1. The custom MCP app is actually created and visible in ChatGPT (not merely a populated form).
+2. A fresh Connect action starts a new authorization flow; no stale authorization URL/state is reused.
+3. The Cloudflare consent/login page opens in the correct browser session.
+4. The user privately enters the password and approves the requested scope(s).
+5. ChatGPT receives the OAuth callback successfully.
+6. The authorization-code/token exchange succeeds (never record the code or tokens themselves).
+7. ChatGPT makes an authenticated MCP `initialize` request and receives a valid response.
+8. `notifications/initialized` and `tools/list` work.
+9. `tools/call` for `agent_status` works from ChatGPT.
+10. Only after the above, test safe memory save/search and then the VPS bridge separately.
+
+Until each stage has its own observed result, mark it Pending, Failed, or In Progress. The overall OAuth goal remains **IN PROGRESS / NOT WORKING YET** until the end-to-end checks pass.
+
+### 17.2 Before-and-after update rule — mandatory
+
+For every meaningful next step, especially every OAuth troubleshooting action/test:
+
+**Before running the step:**
+- Append a pre-action record with date/time, exact intended action/command/UI operation, why it is being run, expected evidence, current known blocker, and the prior step's status.
+- Commit/push this pre-action update to the private GitHub repository before starting the test whenever repository access is available.
+- If the remote update cannot be completed, state that clearly and do not pretend it was saved remotely. Keep a local pending update and retry before proceeding where practical.
+
+**After the step finishes:**
+- Append the exact observed outcome: command/UI action, response/status code, relevant error text, what changed, whether the expected result occurred, and evidence source.
+- Mark the step Verified, Failed, Partial, or Pending. Do not turn a user-reported action into a Verified result without independent evidence; label it Reported.
+- Record the next step and any dependency/blocker.
+- Commit/push this post-action update to GitHub before starting the next meaningful step.
+- Verify the commit result and, when possible, reopen the GitHub file/commit to confirm the saved content.
+
+Never batch several meaningful tests and only write a summary at the end. Keep the record current one step at a time. If a step is interrupted, leave its status In Progress/Interrupted and resume from that exact point.
+
+### 17.3 Execution ledger fields
+
+Each test/action entry must capture:
+- Step ID and timestamp (IST when known; state timezone).
+- Goal phase and exact task.
+- Pre-action state and previous step reference.
+- Exact command, request, click sequence, or UI operation actually run (redact secrets).
+- Expected result/evidence.
+- Actual result, including HTTP status, protocol method, visible UI state, or exact error.
+- Status: Verified / Failed / Partial / Reported / Pending / In Progress / Interrupted / Superseded.
+- Diagnosis: confirmed cause vs hypothesis (keep them separate).
+- Files/config/deployment changed, if any.
+- What was intentionally not changed.
+- Next action, prerequisite, and blocker.
+- Evidence reference/source and Git commit SHA after saving.
+
+Do not invent command output, timestamps, test outcomes, or evidence. Never store passwords, API keys, OAuth authorization codes, access/refresh tokens, cookies, or other secrets. Redact them even in error/log excerpts.
+
+### 17.4 Goal distance and completion measurement
+
+Maintain a phase checklist with explicit states and evidence. Report progress as `verified phases / total defined phases` only when the phase list is stable and each phase is clearly defined. Do not invent a percentage from vague effort or count setup/health checks as OAuth success. Show separately:
+- Verified complete phases
+- Current in-progress phase
+- Failed/rework phases
+- Pending phases
+- Blockers/dependencies
+- Next exact action
+
+The current phase checklist is:
+- [x] Worker health and OAuth metadata endpoints respond (backend discovery only; not end-to-end OAuth).
+- [ ] Custom MCP app creation confirmed in ChatGPT.
+- [ ] Fresh OAuth authorization and same-browser consent/login succeeds.
+- [ ] OAuth callback succeeds.
+- [ ] Authorization-code/token exchange succeeds.
+- [ ] Authenticated MCP initialize succeeds.
+- [ ] `tools/list` succeeds in ChatGPT.
+- [ ] `agent_status` tool call succeeds in ChatGPT.
+- [ ] Safe memory save/search verified.
+- [ ] VPS bridge verified independently.
+- [ ] Security hardening/lockout enabled only after user approval and successful functional testing.
+
+The checked first item is limited to backend health/metadata and must never be represented as proof that OAuth login works. `ENABLE_LOCKOUT` remains intentionally disabled until the user approves enabling it after functional tests pass.
+
+### 17.5 Current correction and current-session record — 2026-12-21
+
+- **User clarification:** The OAuth connection is the very thing currently being tested and is not working yet. Preserve this as the active goal; do not mark OAuth complete.
+- **User requirement:** Record every step, what was run, what worked, what failed, what remains, and how far the project is from the goal. Keep the record updated before and after each meaningful step and save each update to the GitHub repository before continuing.
+- **Verified this session:** Re-opened the Box workspace copy of the Master File and confirmed it still contained the previous Section 16 wording that incorrectly said repository upload was pending. That wording is now historically stale because the prior session verified the three-file upload and commit `6a80e2fe5dc63f0a9024c80b902e2fb6f56ebafc`.
+- **Verified this session:** Attempted GitHub connector `fetch_file` for the private repository; it returned HTTP/API 404, so that connector path is not currently authorized/usable for this private repository.
+- **Verified this session:** Opened the GitHub web editor for `GAGAN_LEARNING_AGENT_MASTER.md` in the authenticated Box browser. The edit page loaded. No commit/save has yet been confirmed by this record.
+- **Not performed this session:** No OAuth test, password submission, callback, token exchange, or MCP protocol test was run. This session only updates continuity requirements.
+- **Pending:** Save and verify this new tracking policy in the private GitHub repository. Also add an explicit correction to the historical Section 16 status (without deleting the historical record).
+
+---
+[exit status 0]
