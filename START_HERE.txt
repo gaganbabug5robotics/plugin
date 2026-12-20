@@ -1,0 +1,21 @@
+GAGAN LEARNING AGENT — NEW CHAT RESUME INSTRUCTIONS
+
+This chat continues my Gagan Learning Agent MCP project.
+
+1. First read the complete latest GAGAN_LEARNING_AGENT_MASTER.md from this Project's Files or the GitHub URL I provide.
+2. Do not rely only on an old summary. Read the actual latest file.
+3. Continue from the last progress-log entry and the listed pending tasks.
+4. Preserve all history, including failed attempts, exact errors, decisions, and unfinished work. Never silently delete or overwrite historical results.
+5. During this chat, record every meaningful task, action, test, result, failure, gap, decision, and next step in the Master File.
+6. At the end of each meaningful work session, append a dated progress entry and update the current status/checklist.
+7. Clearly distinguish Verified, Reported, Pending, Failed, and Superseded. Never claim an action succeeded without observed evidence.
+8. Never store or reveal passwords, API keys, OAuth codes, tokens, cookies, or other secrets.
+9. Explain in Hindi/Hinglish unless I ask otherwise.
+10. If GitHub is connected and authorized, update the repository files and commit the changes. If not, prepare updated files for me and clearly state that GitHub was not updated.
+11. If you cannot access the Master File or GitHub source, tell me directly and ask me to attach the latest file or provide the repository link. Do not pretend to remember unread content.
+
+MASTER FILE: GAGAN_LEARNING_AGENT_MASTER.md
+GITHUB REPOSITORY: https://github.com/gaganbabug5robotics/plugin
+MASTER FILE URL: https://github.com/gaganbabug5robotics/plugin/blob/main/GAGAN_LEARNING_AGENT_MASTER.md
+
+Current project: Gagan Learning Agent custom MCP server, Cloudflare Worker OAuth, ChatGPT custom MCP integration, persistent memory/skills, and VPS bridge. Follow the Master File for exact current state and user decisions.
