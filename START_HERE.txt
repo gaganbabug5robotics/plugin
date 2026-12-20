@@ -29,3 +29,22 @@ MANDATORY: The OAuth integration is currently being tested and is NOT yet workin
 For this project, the assistant is responsible for configuring any temporary MCP login password directly as an encrypted Cloudflare Worker secret and conducting the functional test, as already recorded in Section 21 of the Master File. Never ask the user to paste that application password into chat or commit it to GitHub. Stop only for account-level authentication, 2FA, CAPTCHA, or a permission step that genuinely requires the user. Never expose or retain the temporary password in chat, source files, or GitHub.
 
 Latest verified documentation checkpoint: Master File chronology corrected in commit 2088c085502a2b5f63b5e790f3ef261d6322435c; Continuity Addendum repository-status and chronology update in commit 3e94b82093c81f1ad5c0d04ff3a89957da9b4ac5. Continue from the latest Master File progress record, not the older baseline statements above.
+
+
+
+
+PERMANENT WORKING METHOD — HUMAN-LIKE VISIBLE INTERACTION (2026-12-21)
+
+For all future Gagan Learning Agent work and related repositories, use a human-like, screen-grounded workflow whenever the actual VPS/desktop/browser UI is available:
+
+- Inspect the actual screen before acting; do not assume the current UI state.
+- Search through the visible UI, open the result, inspect the page, scroll, and click the currently visible control.
+- Confirm the correct field/window is focused before typing.
+- Wait for visible loading/state changes, then refresh the screen/snapshot and re-identify controls before the next action.
+- Verify success from the resulting UI or independent evidence; a click or typed value is not proof.
+- For VPS-specific work, prefer the user's actual VPS desktop. If only Box is available, clearly label it as Box and do not claim VPS execution.
+- Use appropriate programmatic checks when useful, but visually cross-check important outcomes where practical.
+- Never bypass login, 2FA, CAPTCHA, consent, permissions, or service safeguards. Stop at genuine user-only security steps.
+- Keep the append-only GitHub record updated in sequence; commit, reopen, and verify exact content and SHA before claiming it is saved.
+
+This is a permanent default for future chats and project tasks, not a one-time instruction.
