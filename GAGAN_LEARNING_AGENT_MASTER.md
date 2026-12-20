@@ -179,38 +179,8 @@ The user explicitly deleted **Gagan Learning Agent Secure** during troubleshooti
 - OAuth discovery passed and `mcp:access` scope was detected.
 - Login page opened.
 - Afte
-[... 3181 bytes omitted ...]
-thorization server, `mcp:access` scope, and bearer header support.
-
-### Not yet verified
-
-- Correct password login / consent approval.
-- Successful redirect to ChatGPT callback.
-- Successful OAuth authorization-code exchange.
-- Access token and refresh token issuance.
-- Token-authenticated MCP `initialize`.
-- Token-authenticated `tools/list`.
-- Actual tool call such as `agent_status`.
-- ChatGPT successfully invoking any MCP tool.
-- VPS MCP remote connection.
-
-## 9. Prior errors and lessons — preserve to avoid repeating
-
-1. **“This authorization was not started in this browser.”**
-   - Seen during the first ChatGPT OAuth login.
-   - Do not reuse old/stale consent form or authorization URL.
-   - Start a new Connect flow in the same browser session where consent is opened.
-   - Current code adds HMAC cookie binding and stores the validated authorization request server-side. This has not yet been proven end-to-end with ChatGPT.
-
-2. **Connect disabled / “Couldn't load plugin settings.”**
-   - Seen in prior app settings.
-   - Old/deleted app settings link may be stale.
-   - Recreate via ChatGPT’s “Add custom MCP server” UI and use the current Worker `/mcp` URL.
-
-3. **HTTP 401 on `/mcp`**
-   - Expected when no bearer token is supplied. It is not a server failure by itself.
-
-4. **HTTP 404 at root `/.well-known/oauth-protected-resource`**
+[... 4511 bytes omitted ...]
+ell-known/oauth-protected-resource`**
    - The correct metadata path for this MCP resource is `/.well-known/oauth-protected-resource/mcp`, which returned 200.
 
 5. **VPS HTTP 525 / latest Box curl HTTP 502**
@@ -502,6 +472,19 @@ The checked first item is limited to backend health/metadata and must never be r
 - **Verified this session:** Opened the GitHub web editor for `GAGAN_LEARNING_AGENT_MASTER.md` in the authenticated Box browser. The edit page loaded. No commit/save has yet been confirmed by this record.
 - **Not performed this session:** No OAuth test, password submission, callback, token exchange, or MCP protocol test was run. This session only updates continuity requirements.
 - **Pending:** Save and verify this new tracking policy in the private GitHub repository. Also add an explicit correction to the historical Section 16 status (without deleting the historical record).
+
+---
+
+## 18. Correction to historical repository-upload status — 2026-12-21
+
+Section 16 is retained as a historical snapshot of what the file said at that time, but its statement that the repository files were still pending upload is superseded and must not be treated as the current status.
+
+- **Verified from prior session record:** Private repository `gaganbabug5robotics/plugin` was created and the three files (`GAGAN_LEARNING_AGENT_MASTER.md`, `START_HERE.txt`, `GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md`) were uploaded to `main`.
+- **Verified prior commit:** `6a80e2fe5dc63f0a9024c80b902e2fb6f56ebafc`.
+- **Verified this session:** New Master File policy update was committed through the authenticated GitHub web editor as commit `331d7b4c5753db2cf882169d76ff28ab08e5ec97`.
+- **Verified this session:** Updated `START_HERE.txt` was committed through the authenticated GitHub web editor as commit `85dc13d6a2de4406cf954f700ed5413c12f2d46a`.
+- **Current repository status:** The Master File and starter update commits have been observed in GitHub's file pages. The GitHub connector API itself still returned 404 for this private repository; authenticated Box browser UI was used for these writes.
+- **OAuth status remains:** Not working end-to-end / still under test. This documentation change did not run or fix OAuth.
 
 ---
 [exit status 0]
