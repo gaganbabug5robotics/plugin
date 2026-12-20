@@ -112,3 +112,17 @@ This policy applies to all future Gagan Learning Agent project work, repositorie
               - - Preserve append-only documentation sequence. Before stopping, commit each relevant file, reopen it from GitHub, and verify the exact content and commit SHA. If not verified, mark Pending.
                
                 - **Status:** Permanent project-wide operating rule requested by the user. Master File and START_HERE were updated in separate commits; this addendum update is now being committed and must be independently reopened and verified.
+
+
+
+## 11. GitHub recovery, secret safety, and evidence-quality improvements — 2026-12-21
+
+For private repository access failures, start from https://github.com/ in a fresh browser tab. Confirm the signed-in account and open the target repository from the authenticated dashboard or repository search. Verify the exact owner/repository spelling from the visible breadcrumb before using a manually constructed edit URL. A 404 response by itself does not establish that a private repository was deleted or is inaccessible.
+
+For every meaningful task, preserve an append-only chronological record in the Master File. Include exact actions and observed results, failures, confirmed causes versus hypotheses, what was intentionally unchanged, current blockers, and the next action. Do not overwrite historical entries or report an uncommitted edit as saved.
+
+Credentials must never be committed to GitHub or placed in chat, screenshots, logs, or ordinary memory. For Cloudflare Worker secrets such as MCP_LOGIN_PASSWORD, record only the secret name, storage location, non-sensitive rotation/deployment status, and test evidence. Do not ask the user to disclose the value. Do not infer that a secret was rotated or activated merely because its name exists or health checks pass.
+
+Keep endpoint reachability separate from end-to-end authentication proof. HTTP 200 health/metadata and HTTP 401 from unauthenticated /mcp are backend checks only. OAuth is verified only after fresh Connect, private login, consent, callback, token exchange, authenticated MCP initialize/tools/list, and a successful safe tool call. Then verify persistent memory save/search and VPS bridge separately.
+
+Mandatory GitHub save verification: review the visible appended text, commit to main, reopen the exact committed file, and confirm both the complete new content and commit SHA. If any stage fails, record Pending and preserve the recovery point; never claim success based only on typing or clicking Commit.
