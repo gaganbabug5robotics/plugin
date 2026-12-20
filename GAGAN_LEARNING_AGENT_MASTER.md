@@ -1,3 +1,14 @@
+
+
+## 21. 2026-12-21 — Correction: assistant-led credential and OAuth testing
+
+- User clarified that the assistant, not the user, is responsible for configuring the temporary test password and performing the Cloudflare login/OAuth test. The user will take over only after the integration is working reliably.
+- Do not ask the user to enter the password as the default next action. The assistant should configure a temporary test credential in the Cloudflare Worker secret `MCP_LOGIN_PASSWORD` and attempt the login/consent flow itself, then verify callback, token exchange, authenticated MCP initialize, `tools/list`, and `agent_status`.
+- The actual password must not be committed to this private GitHub repository because Git history preserves secrets. Store it only as an encrypted Cloudflare Worker secret. Never print it into chat, source files, Markdown, or logs. Record only secret status and non-sensitive deployment evidence.
+- Before this correction, a temporary `MCP_LOGIN_PASSWORD` secret was configured in Cloudflare in deployment `f718df6a` (Ready), but successful login/OAuth/MCP use was not verified. The credential value is not available in this record and must not be inferred. If needed, generate a new temporary value securely, set it directly as the Cloudflare secret without displaying it, and test with that same in-memory value.
+- Status: user requirement Verified (reported directly by user); assistant-led OAuth login and MCP test Pending. No claim of successful login is made by this documentation update.
+- What remains unchanged: `ENABLE_LOCKOUT = false` during functional testing unless the user later approves hardening; no other OAuth, D1, KV, VPS, or source configuration is changed by this documentation correction.
+- Next action: assistant securely updates/uses the Cloudflare test secret, then starts a fresh OAuth flow and records each observed result before proceeding to the next test.
 # Gagan Learning Agent — Master Project Record
 
 > **Purpose:** Durable working record for the Gagan Learning Agent custom MCP server, its Cloudflare OAuth integration, ChatGPT app registration, tests, failures, decisions, and next steps.
