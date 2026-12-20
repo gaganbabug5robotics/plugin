@@ -647,3 +647,16 @@ The rendered Master File includes Section 22, `Auto-resume, retry-loop, and no-r
 - **Documentation-only status:** The GitHub documentation set is synchronized for the current verified checkpoint. This does not mean the Gagan Learning Agent product is complete. OAuth login/consent, callback, token exchange, authenticated MCP initialize, `tools/list`, `agent_status`, memory save/search, and VPS bridge remain unverified.
 - **What was not changed:** No Cloudflare Worker source, encrypted secret, OAuth security policy, D1/KV data, VPS, Tailscale, or network configuration was changed in these documentation commits.
 - **Next exact action:** Begin a fresh OAuth authorization-flow test using the deployed Worker. Do not infer success from metadata/health checks. Record each action and observed result separately, and verify each GitHub commit before moving to the next test.
+
+## 27. 2026-12-21 — Pre-action record: resume OAuth functional testing
+
+- **Step ID:** GLA-OAUTH-001.
+- **Goal phase:** Fresh OAuth authorization and authenticated MCP connection.
+- **Last verified checkpoint:** Worker health and OAuth discovery endpoints respond; unauthenticated `/mcp` returns the expected 401 challenge. Documentation set is synchronized. Latest verified documentation commits before this pre-action record: Master File `bd1b691f1e4440f6a091cd10728a01ea7aad2f40`; Addendum `3e94b82093c81f1ad5c0d04ff3a89957da9b4ac5`; START_HERE `741b5b53faf3930d4a78ee10f99ed08e5a949f1e`.
+- **Exact next action planned:** Check the Box development environment's Cloudflare Wrangler authentication state without reading or printing environment secrets; inspect the current ChatGPT custom MCP app registration/connect state through available authenticated browser access; then choose the least-invasive fresh authorization-flow test.
+- **Expected evidence:** Wrangler identity/authorization status only (no secret values), and observable ChatGPT app form/connection state. A fresh authorization request should lead to the Worker consent page or return a diagnosable HTTP error. Do not reuse an old authorization URL/state.
+- **Current blocker:** No authenticated OAuth login, callback, token exchange, authenticated MCP initialize, `tools/list`, or `agent_status` evidence. The encrypted `MCP_LOGIN_PASSWORD` value is not available and must not be inferred.
+- **Cause:** Confirmed: only unauthenticated backend checks have been repeated in the latest session. Hypothesis: a valid credential and fresh same-browser OAuth authorization are still required to progress beyond the 401 boundary.
+- **Safety:** Do not expose/read secret values. Do not change Cloudflare secrets, deploy Worker code, enable lockout, change D1/KV, or alter VPS/network settings without required authorization. If a temporary app password must be created, keep it ephemeral and set it directly as an encrypted Worker secret; do not send it to chat or GitHub.
+- **Stop condition:** Stop only if an account-level password, 2FA, CAPTCHA, or explicit permission step genuinely requires the user, or if the available tool cannot securely set/use an ephemeral secret. Record exact error and next safe alternative.
+- **Status:** IN_PROGRESS — pre-action recorded; no OAuth test run yet.
