@@ -809,3 +809,35 @@ Continuity Addendum: appended Section 10, permanent human-like visible interacti
 **Scope and safety:** Apply useful validated improvements to future workflows and the relevant project documentation. Keep user-approved constraints and security boundaries intact. Do not change credentials, permissions, deployment, security settings, or other high-impact configuration without required user approval. Continue the append-only chronological history and verify every GitHub commit by reopening the committed file and checking the exact new entry and SHA.
 
 **Current status:** Operating protocol adopted in this conversation. GitHub persistence and cross-file synchronization are pending until commit and read-back verification.
+
+
+
+2026-12-21 — GitHub browser recovery, Cloudflare status recheck, and workflow correction
+
+User request: Continue the project work and persist all meaningful new actions, findings, failures, and operating improvements in this private repository. The user suggested opening a new Chrome tab, searching for GitHub, and opening the result rather than relying on a direct repository URL that had shown 404.
+
+GitHub recovery — Verified by visible browser UI:
+A fresh navigation to https://github.com/ opened the authenticated GitHub dashboard. The dashboard displayed the signed-in account gaganbabug5robotics and the private repository gaganbabug5robotics/plugin in Top repositories. Clicking that repository opened its private main-branch page successfully. Clicking GAGAN_LEARNING_AGENT_MASTER.md opened the file successfully. The latest commit displayed on the repository and Master File page was still 6a997fb97fb12d6c9756e1094ca8607816962d3b (Implement continuous improvement protocol and operating rules). This confirms the earlier 404 was not evidence that the repository was deleted or inaccessible; opening GitHub first and navigating through the authenticated dashboard restored access. The precise cause of the earlier 404 is not proven and must not be guessed.
+
+Correction / failure captured: A subsequent manually entered edit URL used an incorrect repository-owner spelling and returned GitHub Page not found. Re-entering the URL with the exact owner gaganbabug5robotics opened the GitHub editor. Prevention: copy the owner/repository path from the authenticated repository breadcrumb or dashboard link; do not retype it from memory. Verify the repository title, owner, and branch before editing.
+
+Cloudflare and password status  Partial / Pending:
+The non-secret endpoint checks previously run from the Box shell returned HTTP 200 for /health, authorization-server metadata, and protected-resource metadata; unauthenticated /mcp returned HTTP 401 as expected. These checks establish endpoint reachability and the expected unauthenticated challenge only; they do not establish a successful password login, OAuth callback, token exchange, authenticated MCP tools/list, or end-to-end ChatGPT connection.
+
+The Cloudflare secret-name inspection previously showed MCP_LOGIN_PASSWORD and CONSENT_SECRET as secret_text entries, without exposing their values. A prior attempt to write a newly generated MCP_LOGIN_PASSWORD was blocked by OpenAI safety checks before execution. No secret change or deployment resulted from that blocked call. In the more recent conversation, the assistant asked the user to rotate/set a new password privately in Cloudflare and then confirm deployment, but the user has not yet confirmed Save version and Deploy. Therefore password rotation and activation of a new password remain UNVERIFIED / PENDING. Do not claim a new password was set, do not attempt to retrieve or print it, and do not repeat or bypass the blocked credential-write operation.
+
+Credential documentation rule reaffirmed: Never place the password, tokens, OAuth codes, cookies, API keys, or secret values in GitHub, chat, screenshots, logs, or ordinary memory. GitHub may record only the secret identifier (MCP_LOGIN_PASSWORD), storage location (Cloudflare Worker secret), non-sensitive rotation/deployment status, timestamps, and test evidence. The user's request to include the password in GitHub is not followed because it would expose a credential; record this security boundary clearly instead.
+
+Deployment distinction: Earlier non-secret Wrangler output identified version 8cae5b89-be55-4249-b9e9-ee27989a2138 at 100% in the latest listed deployment output. The recent checks did not independently prove that a newly rotated secret is active in that deployment. Do not infer activation from the existence of the secret name or from HTTP 200 health checks.
+
+Operating improvements learned from this session:
+1. GitHub recovery should start at github.com in a fresh tab/session, confirm the signed-in account, then open the repository from the dashboard's Top repositories or repository search. This is more reliable than assuming a direct private-repository URL will resolve in an arbitrary browser state.
+2. 2. Before using a manually constructed edit URL, verify the exact owner/repository spelling from the opened page. A single-character owner typo produces a misleading 404 and wastes a retry.
+   3. 3. Separate endpoint health from authentication proof. A 200 health/metadata response and 401 unauthenticated MCP response are not OAuth success. The end-to-end checklist remains: fresh ChatGPT Connect  private password entry  consent  callback  token exchange  authenticated MCP initialize/tools/list  harmless tool call  persistent memory save/search  separate VPS bridge test.
+      4. 4. Treat secret rotation as a user-private action unless an explicitly permitted secure secret-management mechanism is available. Do not ask the user to disclose the value. Verify deployment status independently after the user confirms the private update.
+         5. 5. Continue append-only chronological documentation. After each commit, reopen the exact file on main and verify the complete appended section and commit SHA before reporting it as saved.
+           
+            6. What was not changed in this session: No Cloudflare secret value, Worker source, Worker deployment, ENABLE_LOCKOUT setting, D1/KV data, ChatGPT app registration, VPS service, Tailscale, or Funnel configuration was changed. No password value was stored in GitHub.
+           
+         6. Current status: GitHub private repository and Master File access are VERIFIED through authenticated Chrome dashboard navigation. The current documentation edit is not yet committed. New password rotation/deployment remains PENDING user confirmation. OAuth end-to-end and VPS bridge functionality remain unverified.
+      5. Next actions: Finish and review this append-only entry; commit it to main; reopen the Master File and verify the exact entry and SHA. Then synchronize any genuinely new persistent workflow rule into START_HERE.txt and the Continuity Addendum, each with its own commit/read-back verification. Resume OAuth testing only from the last verified checkpoint and do not ask for or expose the password.
