@@ -93,3 +93,22 @@ The statements in Section 6 describing repository selection, upload, and repeata
 - **Current repository state:** Master File chronology correction = Verified; Addendum synchronization = Verified after this section is committed; START_HERE self-healing update = Verified at `09805182d9b9d8b47d27b86679f7a36a5c551e06`.
 - **Still pending:** OAuth login/consent, callback, token exchange, authenticated MCP initialize, `tools/list`, `agent_status`, memory save/search, and VPS bridge. No successful end-to-end OAuth/MCP connection is claimed.
 - **Next action:** Resume the OAuth flow test from the current production Worker state. Keep secrets out of GitHub and chat. Record each observed step before moving to the next.
+
+
+
+
+## 10. Permanent human-like visible interaction policy — 2026-12-21
+
+This policy applies to all future Gagan Learning Agent project work, repositories, browser operations, VPS administration, testing, and documentation updates.
+
+- Use the actual VPS/desktop/browser UI as the default interface whenever it is available and relevant.
+- - Inspect the visible screen before acting. Search using the visible UI, open the result, inspect the page, scroll to the relevant control, click it, and confirm the intended field/window is focused before typing.
+  - - Wait for visible state changes. After navigation, submission, or other important actions, refresh the screen/snapshot and identify controls again. Never rely on stale selectors or assumed page state.
+    - - Verify the outcome from the resulting UI or independent evidence. A click, keystroke, or typed value alone does not prove success.
+      - - For VPS tasks, prefer the user's actual VPS desktop. If only Box or another development machine is available, explicitly label that environment and never claim the action ran on the VPS.
+        - - Use APIs and shell commands where they are the appropriate verified interface, but visually cross-check important UI outcomes when practical.
+          - - This method is intended to reduce stale-reference, timing, hidden-form, and API/UI mismatch errors. It is not a method for bypassing safeguards.
+            - - Never evade passwords, 2FA, CAPTCHA, consent, access controls, permissions, or service restrictions. Stop for genuine user-only security or approval steps.
+              - - Preserve append-only documentation sequence. Before stopping, commit each relevant file, reopen it from GitHub, and verify the exact content and commit SHA. If not verified, mark Pending.
+               
+                - **Status:** Permanent project-wide operating rule requested by the user. Master File and START_HERE were updated in separate commits; this addendum update is now being committed and must be independently reopened and verified.
