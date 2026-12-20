@@ -48,3 +48,17 @@ For all future Gagan Learning Agent work and related repositories, use a human-l
 - Keep the append-only GitHub record updated in sequence; commit, reopen, and verify exact content and SHA before claiming it is saved.
 
 This is a permanent default for future chats and project tasks, not a one-time instruction.
+
+
+
+PERMANENT RECOVERY AND VERIFICATION RULES — 2026-12-21
+
+For private GitHub repositories, if a direct URL returns 404, open https://github.com/ in a fresh browser tab, confirm the signed-in account, then open the repository from the authenticated dashboard or repository search. Copy the exact owner/repository spelling from the visible breadcrumb before using edit URLs. A 404 alone does not prove the repository is deleted.
+
+For every meaningful project task, append a dated chronological record to GAGAN_LEARNING_AGENT_MASTER.md. Capture exact actions, errors, evidence, confirmed causes versus hypotheses, what did not change, pending blockers, and the next action. Preserve history; do not overwrite earlier entries.
+
+Never store passwords, API keys, OAuth codes, tokens, cookies, or secret values in GitHub, chat, screenshots, logs, or ordinary memory. For MCP_LOGIN_PASSWORD, record only its Cloudflare Worker secret name, non-sensitive rotation/deployment status, and test evidence. Do not ask the user to paste the password. A secret name existing does not prove its value was rotated or deployed.
+
+Separate endpoint health from authentication proof: HTTP 200 health/metadata and HTTP 401 for unauthenticated /mcp do not prove OAuth works. Verify the full chain: fresh Connect, private login, consent, callback, token exchange, authenticated MCP initialize/tools/list, safe tool call, persistent memory save/search, and separate VPS bridge test.
+
+After each GitHub edit, review the visible content, commit to main, reopen the committed file, and verify the exact appended text and commit SHA before reporting it saved. Use the authenticated GitHub dashboard route if direct navigation fails.
