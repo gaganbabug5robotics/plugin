@@ -582,3 +582,36 @@ At the beginning of every new work session, the assistant must:
                                                                   
                                                                    - ---
                                                                    
+
+
+---
+
+## 23. 2026-12-21 — Verified save of the auto-resume protocol and corrected resume checkpoint
+
+### Verified GitHub result
+
+GitHub's authenticated Master File page now displays the latest commit:
+`2fcfc55840a35f7ae16f09223252fdce7348ffb4`
+Commit message: `Implement auto-resume and retry-loop protocols`.
+The rendered Master File includes Section 22, `Auto-resume, retry-loop, and no-repeat operating protocol`, including the task state machine, resume algorithm, bounded retry and safety rules, and initial resume pointer. Therefore the Section 22 text was saved in this commit. This supersedes the pre-commit wording inside Section 22 saying that its commit was not yet confirmed; that sentence described the state before the commit and is not the current status.
+
+### Current documentation defects / pending work
+
+- Section 21 still appears before the original document title. This is confirmed by the rendered GitHub page and remains a chronology/structure defect. Do not remove or lose its content while correcting placement.
+- - Section 22's initial resume pointer names the previous commit `7d055fea2092a0835db1cce4c7aaeefed6ea8724`; this was correct when drafted but is now superseded by commit `2fcfc55840a35f7ae16f09223252fdce7348ffb4`.
+  - - The local Box copy remains stale and must not be used to overwrite the current GitHub file.
+    - - `START_HERE.txt` has not yet been checked for the new self-healing retry-loop instructions.
+     
+      - ### Next exact actions
+     
+    - 1. Synchronize the current complete Master File from authenticated GitHub before any structural edit.
+      2. 2. Correct Section 21 placement without deleting content; update the canonical current commit/resume pointer.
+         3. 3. Inspect `START_HERE.txt` and add a short mandatory instruction to read the latest Master File, locate the latest incomplete task, diagnose before retrying, self-repair where permitted, verify outcomes, and ask the user only for genuinely user-only steps.
+            4. 4. Commit each documentation change and reopen the GitHub file to verify commit SHA and rendered content.
+               5. 5. Only after documentation is consistent, resume the OAuth end-to-end test from its latest verified checkpoint. OAuth remains unverified; no login, callback, token exchange, authenticated MCP, memory, or VPS test was run in this documentation update.
+                 
+                  6. ### Scope / safety
+                 
+               6. No Cloudflare Worker, OAuth, password, D1, KV, VPS, Tailscale, or network configuration was changed. No secrets were read or written. The retry loop must remain bounded and must not automatically perform credential changes, destructive actions, deployments, or security-policy changes requiring approval.
+            5. Status: Section 22 save Verified; Section 21 chronology correction Pending; START_HERE synchronization Pending; OAuth end-to-end Pending.
+            6. 
