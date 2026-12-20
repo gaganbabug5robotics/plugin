@@ -84,3 +84,12 @@ The statements in Section 6 describing repository selection, upload, and repeata
 - **Pending:** OAuth login, callback, token exchange, authenticated MCP calls, memory persistence, and VPS bridge remain unverified. Health and metadata checks alone do not prove end-to-end integration.
 
 **Operating rule:** Keep this Addendum as a historical policy record and use the latest Master File plus START_HERE as the live execution ledger and resume pointer. Preserve historical pending statements but explicitly supersede them when verified later evidence exists. Never store secrets in GitHub.
+
+## 9. Current superseding status after Master File chronology correction — 2026-12-21
+
+- **Verified:** The Master File title `Gagan Learning Agent — Master Project Record` is now at the beginning of the document. The misplaced Section 21 block has been removed from before the title and its full text has been relocated to the end of the Master File, preserving its contents.
+- **Verified:** The Master File change was committed as `2088c085502a2b5f63b5e790f3ef261d6322435c`. The reopened GitHub page shows the original title first and the latest commit message `Update OAuth testing procedures and responsibilities`. The relocated Section 21 text was independently read at the end of the file.
+- **Superseded:** Section 8's earlier statement that Section 21 remained before the title is no longer current. The Section 21 content is preserved at the end as a dated historical record; its original section number is retained to preserve the reference.
+- **Current repository state:** Master File chronology correction = Verified; Addendum synchronization = Verified after this section is committed; START_HERE self-healing update = Verified at `09805182d9b9d8b47d27b86679f7a36a5c551e06`.
+- **Still pending:** OAuth login/consent, callback, token exchange, authenticated MCP initialize, `tools/list`, `agent_status`, memory save/search, and VPS bridge. No successful end-to-end OAuth/MCP connection is claimed.
+- **Next action:** Resume the OAuth flow test from the current production Worker state. Keep secrets out of GitHub and chat. Record each observed step before moving to the next.
