@@ -514,3 +514,71 @@ Section 16 is retained as a historical snapshot of what the file said at that ti
               - - **Next exact action:** Start a fresh Connect flow in ChatGPT and enter the temporary password privately on the Cloudflare OAuth login/consent page. Record the exact observed result before any further test.
                 - - **GitHub status:** This entry is prepared locally. It is not considered saved to GitHub until a commit is confirmed and the updated file is reopened/verified.
                   - 
+
+
+---
+
+## 22. 2026-12-21 — Auto-resume, retry-loop, and no-repeat operating protocol
+
+### Purpose
+
+The user requested that GitHub contain a clear automatic continuation path so that if a task is not completed, the assistant can identify where to resume and what to do next without requiring the user to repeat instructions or manually choose the next troubleshooting step.
+
+### Required task state machine
+
+Every active task must have one explicit state: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `RETRY_READY`, `WAITING_FOR_USER`, `VERIFICATION_REQUIRED`, `DONE`, or `ABANDONED_WITH_REASON`.
+
+Every task record must contain: unique task/step ID; goal; last verified checkpoint; exact last action; expected result; observed result/error; confirmed cause versus hypothesis; retry count; attempts already made; approaches ruled out; next exact action; required tool/account/permission; stop condition; verification evidence; and last GitHub commit SHA.
+
+### Automatic resume algorithm
+
+At the beginning of every new work session, the assistant must:
+1. Read `START_HERE.txt` and the latest `GAGAN_LEARNING_AGENT_MASTER.md` from GitHub, not an older local copy.
+2. 2. Find the latest incomplete task and its most recent state transition.
+   3. 3. Check whether the blocker is still present before repeating the last action.
+      4. 4. Resume at the recorded `next exact action`; do not restart completed phases or repeat failed approaches without a new reason.
+         5. 5. If a task is `BLOCKED`, identify whether the blocker is tool access, authentication, missing user-only input, network/service dependency, or a code defect. Perform all independent checks that do not require the user.
+            6. 6. If a tool/action fails, capture its exact safe error, update the diagnosis, and select a different evidence-based next step. Do not repeat an identical failing action unless the state changed or the retry is specifically justified.
+               7. 7. After each meaningful action, append the observed outcome and next action to this file and save/verify the GitHub commit before moving to the next meaningful test, where repository access is available.
+                  8. 8. When the assistant cannot proceed because a user-only action is genuinely required (password, 2FA, CAPTCHA, explicit approval, or permission), stop at that exact checkpoint and ask only for that action. Never ask the user to repeat already completed steps.
+                     9. 9. When a task is complete, verify the result independently, mark `DONE`, and select the next incomplete task from the dependency order.
+                       
+                        10. ### Retry-loop rules and safety limits
+                       
+                     10. - Continue an evidence-based retry loop while progress is possible and no user-only input or approval is required.
+                         - - Do not run an uncontrolled infinite loop. Use bounded attempts per approach, then switch to diagnosis or an alternate route; record the retry count and reason.
+                           - - Never repeat a destructive, costly, credential-changing, deployment, or security-sensitive action automatically without the required explicit approval.
+                             - - Never rotate, expose, or overwrite credentials as a casual retry. Keep secrets out of GitHub, chat, source files, and logs.
+                               - - Never re-enable `ENABLE_LOCKOUT`, change OAuth security policy, delete data, force-push, or alter VPS/network settings without the user approval required by the project decisions.
+                                 - - If Box or another tool is unavailable, record `BLOCKED` with the tool failure and preserve the exact resume point. Do not claim background work continued.
+                                   - - If the session ends unexpectedly, the next session must compare the current GitHub HEAD with the last recorded SHA, recover any unrecorded work from available conversation/tool evidence, and append it before proceeding.
+                                    
+                                     - ### Current resume pointer (initial)
+                                    
+                                   - - Active goal: make the ChatGPT custom MCP OAuth connection work end-to-end; it is not yet verified.
+                                     - - Last verified GitHub Master File commit before this update: `7d055fea2092a0835db1cce4c7aaeefed6ea8724`.
+                                       - - Last verified project phase: backend health/metadata checks only; these do not prove OAuth login.
+                                         - - Current documentation issue: Section 21 is saved at the top of the file rather than in chronological position. This remains a known documentation defect until moved without losing content.
+                                           - - Next exact action: synchronize the complete latest GitHub file into a working copy using authenticated access; correct Section 21 placement; then append the current GitHub editor/commit observations and verify the new commit.
+                                             - - OAuth, callback, token exchange, authenticated MCP calls, memory persistence, and VPS bridge remain pending/unverified as recorded above.
+                                              
+                                               - ### Current-session GitHub access and editor observations
+                                              
+                                             - - Authenticated GitHub blob page loaded for `gaganbabug5robotics/plugin` on `main`.
+                                               - - Observed latest commit `7d055fea2092a0835db1cce4c7aaeefed6ea8724`.
+                                                 - - Observed Section 21 above the original document title; chronology defect confirmed.
+                                                   - - Authenticated raw file view was accessible through GitHub's browser session. An unauthenticated raw fetch had previously returned 404; this is not evidence that the private file is missing.
+                                                     - - Box local file `/workspace/GAGAN_LEARNING_AGENT_MASTER.md` is stale and must not overwrite GitHub.
+                                                       - - GitHub editor loaded. No commit for this Section 22 addition is confirmed yet.
+                                                         - - No Cloudflare, OAuth, password, D1, KV, VPS, or Worker source settings were changed in this documentation attempt.
+                                                          
+                                                           - ### Prevention rules from this session
+                                                          
+                                                         - - Always compare local file version/commit with GitHub HEAD before editing; never push a stale local copy.
+                                                           - - For private repository reads, use authenticated GitHub browser access; do not interpret an unauthenticated raw endpoint 404 as a missing file.
+                                                             - - Refresh page state before using UI element references; stale refs may target nothing.
+                                                               - - After typing or clicking Commit, reopen the file page and verify both the commit SHA and the expected content. A click alone is not proof of save.
+                                                                 - - Keep a single canonical resume pointer in the Master File and update it after every meaningful checkpoint.
+                                                                  
+                                                                   - ---
+                                                                   
