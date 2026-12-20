@@ -7,15 +7,18 @@ This chat continues my Gagan Learning Agent MCP project.
 3. Continue from the last progress-log entry and the listed pending tasks.
 4. Preserve all history, including failed attempts, exact errors, decisions, and unfinished work. Never silently delete or overwrite historical results.
 5. During this chat, record every meaningful task, action, test, result, failure, gap, decision, and next step in the Master File.
-6. At the end of each meaningful work session, append a dated progress entry and update the current status/checklist.
-7. Clearly distinguish Verified, Reported, Pending, Failed, and Superseded. Never claim an action succeeded without observed evidence.
+6. BEFORE every meaningful test/action, commit a pre-action record to the private GitHub repo; AFTER it, record exact command/UI action, observed result/error, status, evidence, and next step, then commit again BEFORE starting the next step. Never batch tests and update only at the end.
+7. Clearly distinguish Verified, Reported, Pending, Failed, Partial, In Progress, Interrupted, and Superseded. Never claim an action succeeded without observed evidence. Track exact commands/tests, remaining work, blockers, and verified progress against the goal. OAuth is the current active goal and MUST NOT be marked working until callback, token exchange, authenticated MCP initialize, tools/list, and agent_status all pass.
 8. Never store or reveal passwords, API keys, OAuth codes, tokens, cookies, or other secrets.
 9. Explain in Hindi/Hinglish unless I ask otherwise.
 10. If GitHub is connected and authorized, update the repository files and commit the changes. If not, prepare updated files for me and clearly state that GitHub was not updated.
-11. If you cannot access the Master File or GitHub source, tell me directly and ask me to attach the latest file or provide the repository link. Do not pretend to remember unread content.
+11. If you cannot access the Master File or GitHub source, tell me directly and ask me to attach the latest file or provide the repository link. Do not pretend to remember unread content. Never claim a repo update was saved until the commit is confirmed.
 
 MASTER FILE: GAGAN_LEARNING_AGENT_MASTER.md
 GITHUB REPOSITORY: https://github.com/gaganbabug5robotics/plugin
 MASTER FILE URL: https://github.com/gaganbabug5robotics/plugin/blob/main/GAGAN_LEARNING_AGENT_MASTER.md
 
 Current project: Gagan Learning Agent custom MCP server, Cloudflare Worker OAuth, ChatGPT custom MCP integration, persistent memory/skills, and VPS bridge. Follow the Master File for exact current state and user decisions.
+
+MANDATORY: The OAuth integration is currently being tested and is NOT yet working end-to-end. Update the repository before and after every meaningful next test, and verify each commit before continuing.
+[exit status 0]
