@@ -681,3 +681,35 @@ The rendered Master File includes Section 22, `Auto-resume, retry-loop, and no-r
 - **Status:** Cloudflare account access and non-secret deployment/secret-name inspection work. OAuth remains `BLOCKED` at temporary credential preparation and ChatGPT custom-app UI preflight. The earlier secret-update command was blocked by the safety layer; no secret update is claimed.
 - **What was not changed:** No secret values, Worker source, deployment, D1/KV data, lockout setting, ChatGPT app, VPS, or network configuration were changed by these inspections.
 - **Next action:** Preserve the safety block; do not attempt an alternate credential-writing route to bypass it. Continue only with independent, non-credential diagnostics until the authorized secure credential step is available.
+
+
+
+
+---
+
+## 2026-12-21 — Chronological update discipline and mandatory save verification
+
+**User instruction:** All future project updates must be appended in strict chronological sequence so the user does not have to repeatedly re-enter or reconstruct data. Do not scatter updates across unsynchronized notes or leave important decisions only in conversation memory.
+
+**Correction to prior assistant behavior:** The assistant previously updated its internal memory but did not successfully append and verify the same rule in this GitHub Master File. That was an incomplete update and must not be represented as saved at the time. The assistant also reported an unsuccessful GitHub API read against this repository because the connected GitHub connector profile was `gaganbabug4dsainc-debug`, while this private repository is owned by `gaganbabug5robotics`. The authenticated Box browser can open the correct repository; use that route for repository edits unless the connector account is corrected and verified.
+
+**Mandatory sequence rule:**
+1. Before editing, reopen the latest `main` version of this Master File and identify the true end of the existing record.
+2. 2. Append the new dated entry after the latest existing entry. Never insert it near the top, overwrite earlier history, or create a competing unsynchronized copy.
+   3. 3. Keep each action, failure, diagnosis, correction, and next step in chronological order. Mark facts as Verified, Reported, Pending, Failed, Partial, or Superseded as appropriate.
+      4. 4. If more than one project file needs updating, update them in a deliberate sequence and record each commit separately. Do not claim all files are synchronized when only one was updated.
+         5. 5. Do not place passwords, tokens, OAuth codes, cookies, API keys, or other credentials in GitHub or ordinary text files. Record only the secret name, storage location, and non-sensitive status.
+           
+            6. **Mandatory save-before-stop rule:**
+           
+            7. 1. Before ending the work session, switching away from an editor, closing a tab/window, or declaring the task complete, check whether there are unsaved changes.
+               2. 2. Save/commit the update and wait for GitHub's explicit success result.
+                  3. 3. Reopen the committed file from the repository's `main` branch. Confirm the exact new heading and full appended text are present at the end, and confirm the commit SHA from the GitHub UI.
+                     4. 4. Only after this independent reopen-and-check may the status be marked **Verified / Saved**. A typed editor buffer, enabled commit button, click, or unconfirmed toast is not proof of a saved commit.
+                        5. 5. If commit or verification fails, preserve the exact pending update text, record the observed error and recovery point, leave the status **Pending**, and do not close/discard the editor or claim success.
+                           6. 6. Do not repeat the same failed edit method without identifying the failure and changing the method.
+                             
+                              7. **Testing-phase credential decision (reaffirmed):** Functional plugin/MCP testing takes priority over optional security hardening. Do not repeatedly rotate/reset the temporary `MCP_LOGIN_PASSWORD`, and do not enable lockout or extra restrictions, unless the user explicitly requests it. Reuse the existing temporary credential if its value is available in approved private storage. If the value was not retained and cannot be retrieved from Cloudflare, state that limitation plainly; never invent or claim to know it. The user will request password change/security hardening when ready. Actual credential values must remain outside GitHub and chat.
+                             
+                           7. **Status:** This entry is being appended to the existing Master File. Save/commit and reopen verification are still required before marking it Verified.
+                        6. **Next action:** Commit this appended entry, reopen the file from `main`, verify the exact final section and commit SHA, then record the verification result in the next chronological entry if needed.
