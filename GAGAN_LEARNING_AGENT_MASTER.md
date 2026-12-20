@@ -671,3 +671,13 @@ The rendered Master File includes Section 22, `Auto-resume, retry-loop, and no-r
 - **What was not changed:** `MCP_LOGIN_PASSWORD`, `CONSENT_SECRET`, Worker source/deployment, lockout setting, D1/KV, ChatGPT app registration, VPS, and network settings were not changed by this attempt.
 - **Status:** GLA-OAUTH-001 remains `BLOCKED` at the credential-preparation/app-UI preflight stage. Backend health/metadata checks remain the only currently verified Worker checks.
 - **Next safe action:** Do not circumvent the blocked credential operation. Continue with non-credential diagnostics that are independently permitted; if authenticated app registration or a secure temporary-secret operation remains unavailable, preserve this exact blocker and ask only for the genuinely required user-side authorization/action.
+
+## 29. 2026-12-21 — Additional non-secret Cloudflare CLI inspection
+
+- **Verified:** `npx wrangler deployments list --name gagan-learning-agent-mcp --json` completed. Wrangler returned the ten most recent deployments; the latest listed deployment was created `2026-12-20T21:22:27.099911Z`, triggered by deployment, with version ID `8cae5b89-be55-4249-b9e9-ee27989a2138` at 100%. This is consistent with the Cloudflare dashboard's Ready deployment version `8cae5b89` previously observed.
+- **Verified:** `npx wrangler secret list --name gagan-learning-agent-mcp` returned only the names/types `CONSENT_SECRET` and `MCP_LOGIN_PASSWORD` (`secret_text`). No secret values were returned or read.
+- **Verified:** Wrangler help confirms `deployments list` displays the ten most recent deployments; this command does not provide a full historical deployment list.
+- **Verified limitation:** `/workspace/gagan-learning-cloudflare` is not a Git repository (`git status` returned `fatal: not a git repository`). This workspace is not a safe source for GitHub Master File edits and remains separate from the private documentation repository.
+- **Status:** Cloudflare account access and non-secret deployment/secret-name inspection work. OAuth remains `BLOCKED` at temporary credential preparation and ChatGPT custom-app UI preflight. The earlier secret-update command was blocked by the safety layer; no secret update is claimed.
+- **What was not changed:** No secret values, Worker source, deployment, D1/KV data, lockout setting, ChatGPT app, VPS, or network configuration were changed by these inspections.
+- **Next action:** Preserve the safety block; do not attempt an alternate credential-writing route to bypass it. Continue only with independent, non-credential diagnostics until the authorized secure credential step is available.
