@@ -793,3 +793,19 @@ Continuity Addendum: appended Section 10, permanent human-like visible interacti
 **Permanent rule going forward:** For relevant web/VPS work, inspect the actual screen, search/open/scroll/click/type in the visible UI, wait for state changes, refresh/re-identify controls, and verify the visible outcome. Prefer the actual VPS for VPS tasks; label Box use honestly. Use APIs/commands only when appropriate and cross-check important outcomes visually. Do not bypass authentication, CAPTCHA, permissions, consent, or security safeguards.
 
 **Status:** Cross-file policy synchronization is committed and verified from the GitHub commit pages. OAuth and VPS end-to-end functionality remain separate pending goals.
+
+
+
+## 2026-12-21 04:54 IST — Continuous experience-based improvement protocol
+
+**User request:** Continue improving the project operating process over time using experience and analysis of weaknesses, with the goal of reaching the project objective faster.
+
+**Operating rule (adopted):** After every meaningful task, perform a short evidence-based retrospective. Examine unnecessary steps, repeated errors, failed approaches, tool/UI friction, missing checks, dependency bottlenecks, and avoidable waiting. Separate confirmed causes from hypotheses. Do not repeat a failed approach unless new evidence or a changed condition justifies it.
+
+**Improvement record:** For each proposed change, record the observed weakness, evidence/source, likely impact, exact process/rule change, risk or trade-off, and a measurable validation test. Prioritize improvements by expected reduction in time, retries, or failure rate against implementation effort and risk. Prefer small reversible changes; do not introduce complexity without demonstrated benefit.
+
+**Validation:** Compare before/after evidence where available: number of steps, retries, elapsed time, successful completion rate, and independent verification quality. Mark an improvement Verified only after the test supports it; otherwise mark it Trial, Pending, or Rejected and retain the reason. Never invent metrics or claim faster completion without measurement.
+
+**Scope and safety:** Apply useful validated improvements to future workflows and the relevant project documentation. Keep user-approved constraints and security boundaries intact. Do not change credentials, permissions, deployment, security settings, or other high-impact configuration without required user approval. Continue the append-only chronological history and verify every GitHub commit by reopening the committed file and checking the exact new entry and SHA.
+
+**Current status:** Operating protocol adopted in this conversation. GitHub persistence and cross-file synchronization are pending until commit and read-back verification.
