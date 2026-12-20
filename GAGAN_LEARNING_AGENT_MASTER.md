@@ -488,3 +488,18 @@ Section 16 is retained as a historical snapshot of what the file said at that ti
 
 ---
 [exit status 0]
+
+
+## 20. Temporary OAuth test password set in Cloudflare — post-action record (2026-12-21)
+
+- **Goal phase:** Prepare a known temporary login credential for the ChatGPT custom MCP OAuth test.
+- - **Pre-action reference:** Section 19.
+  - - **Action actually performed:** In the authenticated Cloudflare dashboard, updated only the Production Worker secret `MCP_LOGIN_PASSWORD` for Worker `gagan-learning-agent-mcp` with a newly generated high-entropy temporary value and saved it.
+    - - **Observed evidence:** Cloudflare Worker Overview displayed a new deployment `f718df6a`, commit message `Updated secret: MCP_LOGIN_PASSWORD`, status `Ready`. The prior deployment shown beneath it was `8cae5b89`; the new deployment was visible as the latest deployment. Settings showed `MCP_LOGIN_PASSWORD` as a Secret with value encrypted.
+      - - **Status:** **Verified — Cloudflare secret update/deployment only.** This does not verify OAuth login or the MCP connection.
+        - - **Credential handling:** The temporary value was provided to the user in the current chat for the immediate test. It is intentionally NOT stored in this file, GitHub, source code, logs, or any other project record. Because it has appeared in chat history, rotate it after the test (or sooner if the chat is shared/exposed). Do not reuse it as a long-term password.
+          - - **What was not changed:** `CONSENT_SECRET`, OAuth routes, D1, KV, `ENABLE_LOCKOUT`, VPS configuration, and Worker source code were not changed in this action.
+            - - **Still pending:** Fresh ChatGPT Connect authorization; login/consent submission; callback; token exchange; authenticated MCP initialize; `tools/list`; `agent_status` tool call; safe memory save/search; VPS bridge.
+              - - **Next exact action:** Start a fresh Connect flow in ChatGPT and enter the temporary password privately on the Cloudflare OAuth login/consent page. Record the exact observed result before any further test.
+                - - **GitHub status:** This entry is prepared locally. It is not considered saved to GitHub until a commit is confirmed and the updated file is reopened/verified.
+                  - 
