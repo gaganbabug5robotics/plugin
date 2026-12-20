@@ -70,3 +70,17 @@ The user should paste the contents of `START_HERE.txt` into a new chat, or attac
 ## 7. User's intended outcome
 
 The user wants project continuity across chats: every relevant task, action, test, failure, decision, missing item, and next step should be recorded so a future chat can resume accurately without losing earlier context. GitHub should hold the durable versioned record, and `START_HERE.txt` should make it easy to restore context in a new chat.
+
+## 8. Verified repository status and supersession of the original baseline — 2026-12-21
+
+The statements in Section 6 describing repository selection, upload, and repeatable update workflow as pending are retained as the historical baseline recorded when this Addendum was first written. They are superseded by the following verified later events and must not be treated as current status:
+
+- **Verified:** Private repository `gaganbabug5robotics/plugin` exists at https://github.com/gaganbabug5robotics/plugin.
+- **Verified:** The three canonical files are present on `main`: `GAGAN_LEARNING_AGENT_MASTER.md`, `GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md`, and `START_HERE.txt`.
+- **Verified:** The initial three-file upload was committed as `6a80e2fe5dc63f0a9024c80b902e2fb6f56ebafc`.
+- **Verified:** Subsequent Master File and START_HERE changes were saved through the authenticated GitHub browser UI. The latest verified Master File commit at this update is `855115af35ff35f59ee49e618a32ef241321a12f`; the latest verified START_HERE update is `09805182d9b9d8b47d27b86679f7a36a5c551e06`.
+- **Verified:** GitHub authenticated browser read/edit access is currently available. The GitHub connector API attempt previously returned 404 for this private repository; that connector limitation does not mean the repository is missing.
+- **Pending:** The Master File still has Section 21 before the original title. Its content must be preserved and moved to its chronological location; the stale Box local copy must not be used as a replacement.
+- **Pending:** OAuth login, callback, token exchange, authenticated MCP calls, memory persistence, and VPS bridge remain unverified. Health and metadata checks alone do not prove end-to-end integration.
+
+**Operating rule:** Keep this Addendum as a historical policy record and use the latest Master File plus START_HERE as the live execution ledger and resume pointer. Preserve historical pending statements but explicitly supersede them when verified later evidence exists. Never store secrets in GitHub.
