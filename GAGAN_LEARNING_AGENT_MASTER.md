@@ -455,3 +455,16 @@ The user wants project continuity across chats: every relevant task, action, tes
 - Intended contents: this Master File, `START_HERE.txt`, and the continuity addendum (merged into this Master File).
 - **Pending verification:** Files have not yet been uploaded; verify each path on GitHub after upload.
 - **Operating rule:** At every meaningful project milestone, append a dated entry and update the current pending checklist. Preserve old results and do not store secrets.
+
+
+---
+
+## 17. GitHub publication and continuity setup — 2026-12-21
+
+- **Verified:** Created private GitHub repository `gaganbabug5robotics/plugin` at https://github.com/gaganbabug5robotics/plugin.
+- - **Verified:** Uploaded `GAGAN_LEARNING_AGENT_MASTER.md`, `START_HERE.txt`, and `GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md` to the `main` branch in one commit: `6a80e2fe5dc63f0a9024c80b902e2fb6f56ebafc`.
+  - - **Verified:** GitHub file pages opened successfully for all three files. Master file showed 457 lines / 25.5 KB; START_HERE showed 21 lines / 1.82 KB; addendum showed 72 lines / 4.77 KB.
+    - - **Verified:** `START_HERE.txt` now contains the repository URL and exact Master File URL.
+      - - **Superseded:** The addendum's earlier statements that no repository had been selected and that files were still pending upload are historical status at the time it was drafted; the repository is now created and all three files are uploaded.
+        - - **Pending:** Test a future new chat by pasting `START_HERE.txt` and confirming that the private GitHub file can be accessed through an authorized GitHub connection or by attaching the file. A private repository is not publicly readable; the assistant must have authenticated GitHub access to fetch it.
+          - - **Operating reminder:** Every meaningful project chat/task must be captured in the Master File, including failures, gaps, decisions, exact evidence, and next steps. At the end of each meaningful work session, append a dated progress entry and commit the updated file. This is an explicit per-session action, not an automatic background process.
