@@ -768,3 +768,28 @@ The rendered Master File includes Section 22, `Auto-resume, retry-loop, and no-r
             - - Never bypass authentication, CAPTCHA, consent, permissions, or service safeguards.
              
               - **Status:** This is an append-only formatting clarification. The previous commit remains in history; this correction does not remove or rewrite it.
+
+
+
+
+## 2026-12-21 — Human-like interaction policy synchronized across project records
+
+**User request:** Make human-like, visible, screen-grounded interaction the permanent default for all future work, and propagate it through the project repository so future chats inherit it.
+
+**Actions performed through the authenticated GitHub browser UI:**
+
+Master File: appended the human-like visible VPS interaction policy, then appended a formatting clarification after the editor auto-numbered manually numbered text. The initial policy commit is `9853dd3ddfb982f371113d7a0043fcf422e572a9`; the append-only formatting clarification is `0d6f5d8719bb5ec22f4be4c9f191f3fe698936b3`.
+
+START_HERE: appended the permanent working method for future chats. Commit `188a05e7f407dd998c07d17716bf62f657f9d502`.
+
+Continuity Addendum: appended Section 10, permanent human-like visible interaction policy. Commit `4dbe3b4daaf67c6afd051dc9e837e48b9e0111cf`.
+
+**Verification:** Reopened the GitHub commit pages. The Master File formatting clarification commit shows the exact correction section and bullet sequence. The START_HERE commit shows the permanent workflow text. The Continuity Addendum page shows Section 10 and its interaction policy. All three file updates are committed on `main`; this Master File entry records the cross-file commit references. Latest repository commit observed during this sequence: `4dbe3b4daaf67c6afd051dc9e837e48b9e0111cf`.
+
+**Environment accuracy:** These GitHub edits were performed in the Box Chrome desktop using visible screen-based interaction. The user's actual `cloud-vps` desktop was not opened or used in this documentation task. No VPS command or VPS-side configuration change is claimed.
+
+**What was not changed:** Cloudflare Worker source, Worker secrets, OAuth settings, lockout setting, D1/KV, VPS services, Tailscale, and Funnel were not changed. No credential value was written to GitHub.
+
+**Permanent rule going forward:** For relevant web/VPS work, inspect the actual screen, search/open/scroll/click/type in the visible UI, wait for state changes, refresh/re-identify controls, and verify the visible outcome. Prefer the actual VPS for VPS tasks; label Box use honestly. Use APIs/commands only when appropriate and cross-check important outcomes visually. Do not bypass authentication, CAPTCHA, permissions, consent, or security safeguards.
+
+**Status:** Cross-file policy synchronization is committed and verified from the GitHub commit pages. OAuth and VPS end-to-end functionality remain separate pending goals.
