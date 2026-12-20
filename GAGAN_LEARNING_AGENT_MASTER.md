@@ -726,3 +726,27 @@ The rendered Master File includes Section 22, `Auto-resume, retry-loop, and no-r
 **Verification evidence:** GitHub commit page showed 1 file changed, 32 additions, 0 deletions, parent `fec64aab9610b83b30328f7281bf33439e6834b2`, and the new section in lines 690–715. The save is therefore **Verified**. A later edit must append after this verification entry and preserve the commit history.
 
 **Credential note:** No password value was added to GitHub, and no Cloudflare secret was changed in this documentation task.
+
+
+
+
+## 2026-12-21 — Major operating-method update: Human-like visible VPS interaction
+
+**User requirement:** From this point onward, perform project work using a human-like, screen-grounded interaction method wherever a real VPS/desktop/browser interface is available. Apply this as a persistent default to all future Gagan Learning Agent tasks, repositories, documentation updates, tests, and troubleshooting—not only to this current task.
+
+**Required interaction sequence:**
+1. Open or bring the actual VPS/desktop/browser window to the foreground and inspect the current visible screen before acting.
+2. 2. Determine the current state from what is visibly rendered. Do not assume a page, dialog, tab, field, button, or application is in the expected state.
+   3. 3. Navigate as a person would: search using the visible UI, open the relevant result, inspect the opened page, scroll to the needed area, and click the currently visible control.
+      4. 4. Type only after confirming the intended field is focused. For multi-step operations, perform a small sequence, then inspect the screen again before continuing.
+         5. 5. Wait for visible loading/state changes. Refresh the screen or page snapshot after navigation, submission, or any state-changing action. Re-identify controls before clicking; never reuse stale element references.
+            6. 6. Verify the outcome from the resulting screen, visible text, downloaded/created artifact, or other independent evidence. A click or typed value alone is not success.
+               7. 7. For edits and repository work, use the same visible sequence: open the current file, inspect the latest end, append in chronological order, review the visible diff/preview, commit, reopen the committed file, and verify the new content and commit SHA.
+                  8. 8. Prefer the actual VPS desktop/browser when the task is specifically VPS work. Do not silently substitute the Box development machine for the user's VPS. If the VPS desktop is not connected or available, mark the task BLOCKED and state which machine was actually used; do not claim a VPS action occurred.
+                    
+                     9. **Purpose and expected benefit:** Screen-grounded interaction should reduce errors caused by stale selectors, incorrect assumptions about page state, hidden form behavior, timing, and mismatches between APIs and the visible application. This is a reliability preference, not a guarantee that all errors can be bypassed.
+                    
+                  9. **Security and permission boundary:** Human-like interaction does not authorize bypassing passwords, 2FA, CAPTCHA, access controls, user consent, or service restrictions. Stop for genuine user-only authentication/approval steps. Do not use the method to evade safeguards. Keep credentials out of chat, GitHub, ordinary files, screenshots, and logs.
+               8. **Tooling distinction:** Use direct APIs/commands only when they are the appropriate verified interface for a task (for example, reading structured status or running a documented test), and cross-check important outcomes against the visible UI where practical. The user's preference is to make visible human-style interaction the default for web/VPS operations, not to prohibit all legitimate programmatic checks.
+            7. **Status:** User requested this as a permanent project-wide operating rule. This entry is being appended to the Master File; it becomes Verified/Saved only after GitHub commit and reopen verification.
+         6. **Next action:** Review the appended section in the GitHub editor, commit it to `main`, reopen the Master File from the repository, and verify the exact section and commit SHA. Then propagate the same rule to `START_HERE.txt` so future chats inherit it.
