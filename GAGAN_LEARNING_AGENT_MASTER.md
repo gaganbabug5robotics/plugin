@@ -750,3 +750,21 @@ The rendered Master File includes Section 22, `Auto-resume, retry-loop, and no-r
                8. **Tooling distinction:** Use direct APIs/commands only when they are the appropriate verified interface for a task (for example, reading structured status or running a documented test), and cross-check important outcomes against the visible UI where practical. The user's preference is to make visible human-style interaction the default for web/VPS operations, not to prohibit all legitimate programmatic checks.
             7. **Status:** User requested this as a permanent project-wide operating rule. This entry is being appended to the Master File; it becomes Verified/Saved only after GitHub commit and reopen verification.
          6. **Next action:** Review the appended section in the GitHub editor, commit it to `main`, reopen the Master File from the repository, and verify the exact section and commit SHA. Then propagate the same rule to `START_HERE.txt` so future chats inherit it.
+
+
+
+
+## 2026-12-21 — Formatting clarification for the human-interaction rule
+
+**Correction:** The preceding section was committed and its content is present, but GitHub's editor auto-numbered the manually numbered lines, creating duplicated list numbers in the rendered diff. The rule itself remains valid. To avoid ambiguity, the following concise bullet sequence is the canonical readable interaction order and supersedes only the malformed list formatting above:
+
+- Inspect the actual VPS/desktop/browser screen before acting.
+- - Search through the visible UI, open the relevant result, and inspect the opened page.
+  - - Scroll to the visible control, click it, and confirm the intended field/window is active before typing.
+    - - Wait for loading and state changes; refresh the screen/snapshot and re-identify controls after each meaningful transition.
+      - - Verify the result from the visible UI or independent evidence; never treat a click as proof.
+        - - Prefer the user's actual VPS for VPS tasks. If only Box is available, label it as Box and do not claim VPS execution.
+          - - Use programmatic checks when appropriate, but cross-check important outcomes visually where practical.
+            - - Never bypass authentication, CAPTCHA, consent, permissions, or service safeguards.
+             
+              - **Status:** This is an append-only formatting clarification. The previous commit remains in history; this correction does not remove or rewrite it.
