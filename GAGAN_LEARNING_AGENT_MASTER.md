@@ -1566,3 +1566,18 @@ Planned isolated action: Build and run a disposable local Node.js test harness i
 Safety boundary: No production source, secrets, D1/KV data, OAuth state, CSRF controls, app settings, Worker deployments, VPS, Tailscale, Funnel, or network configuration will be changed. Do not deploy any patch. If the harness passes, report only that the isolated predicate tests pass and continue seeking the trusted current source and cookie-path evidence.
 
 Pre-action status: Isolated test harness not yet created or run. Next action: implement the disposable test harness with deterministic positive/negative cases and record exact results after execution.
+
+
+## Section 58 — 2026-12-21 — Post-action: isolated Origin-null predicate tests
+
+Executed in Box workspace with Node.js. Created disposable file /workspace/origin-null-regression.mjs. Command: node --check /workspace/origin-null-regression.mjs && node /workspace/origin-null-regression.mjs. Syntax check passed. Runtime result: 11/11 deterministic cases passed.
+
+Verified passing cases: (1) exact same-origin Origin plus valid HMAC cookie accepted; (2) same-origin with invalid cookie rejected; (3) Origin:null with exact observed Fetch Metadata (same-origin / navigate / document) plus valid HMAC cookie accepted; (4) Origin:null with missing cookie rejected; (5) Origin:null with invalid cookie rejected; (6) Origin:null with cross-site metadata rejected; (7) Origin:null with non-navigation metadata rejected; (8) Origin:null with missing Fetch Metadata rejected; (9) mismatched non-null Origin rejected even with valid cookie; (10) missing Origin rejected; (11) missing signing secret rejected (fail-closed).
+
+Test artifact SHA-256: bbcea2660547b82afedd24ecef038d4857b18edff6730573e690ae8156b4344a. The test used a synthetic local secret and synthetic 64-hex handle; no Production secret, cookie, OAuth code, request state, or user credential was accessed or used.
+
+Interpretation/limitations: The test validates only the candidate admission predicate in isolation. It does not load or invoke the deployed Worker bundle, does not prove the current active version's source, does not validate actual cookie issuance/transport in ChatGPT's embedded browser, does not test browser CSRF behavior, and does not validate OAuth callback/token exchange or authenticated MCP. Fetch Metadata is not independently trusted against arbitrary non-browser clients; the HMAC cookie and one-time handle remain necessary. The actual production cookie value was redacted in Observability, so its presence/match remains unknown.
+
+Changes: Only the disposable local test file was created. No Production Worker code, secrets, database rows, OAuth/CSRF/password controls, app settings, deployments, VPS, Tailscale, Funnel, or network settings were changed. No production patch was attempted.
+
+Current status: Candidate predicate isolated tests Verified (11/11). Maintainable current Worker source Missing; active bundle provenance Partial; actual browser cookie match Pending; real browser integration Pending; production deployment Not authorized/performed; authenticated ChatGPT MCP Pending. Next action: continue source recovery and investigate a safe way to verify cookie presence/match without exposing cookie contents; do not deploy until source and integration regression tests are available and the user explicitly approves the reviewed deployment.
