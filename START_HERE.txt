@@ -144,3 +144,16 @@ Next exact project steps:
 
 LATEST MASTER SHA POINTER — 2026-12-21
 The latest verified GAGAN_LEARNING_AGENT_MASTER.md commit is now 5efbc9d64376fd9abdd2d9038aa27b46940c785a. It includes the final documentation synchronization audit and records the verified Addendum and prior START_HERE commits. This pointer supersedes older Master File SHA values above. Always check GitHub main for any later commit before resuming.
+
+
+CURRENT RESUME CHECKPOINT — 2026-12-21 (supersedes older Master pointer)
+
+Latest verified Master File commit: 92edeb69e18141ff6990ae667324853e28a75c51. It appends Section 39, documenting the latest read-only ChatGPT app and Worker workspace checks. The appended text is present in the latest main-branch file read-back. The GitHub editor auto-indented some successive lines in Section 39; do not rewrite or delete historical content. Any formatting repair must be separately reviewed and preserve the complete history.
+
+Latest verified Continuity Addendum commit: 6c605901504745b789d4d12cdac2566f98308f5c. It includes the pre-write duplicate-check and source-of-truth rule.
+
+Current MCP/OAuth status: Settings for Gagan Learning Agent Test show a Connected indicator, but the existing chat reports the connection expired. The prior reconnect attempt failed because the app did not provide a browser setup URL. No fresh reconnect or Refresh tools action was repeated. No authenticated MCP initialize, tools/list, or agent_status execution is verified.
+
+Worker source status: The Box workspace /workspace/gagan-learning-cloudflare has no Git metadata, so its correspondence to the deployed Worker is unverified. Its source copy retains the strict Origin check. No tests or typecheck were run in this continuation; no source, security control, credentials, database, deployment, VPS, or network settings were changed.
+
+Next exact action: Establish a trustworthy GitHub source/commit identity for the deployed Worker and obtain fresh evidence for the ChatGPT authorization/setup failure. Keep Origin validation and all OAuth protections unchanged unless the user explicitly approves a reviewed security change. Add automated CSRF, cookie-binding, replay, password, redirect, and scope tests before any code change. Deployment requires separate explicit approval.
