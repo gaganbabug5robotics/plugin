@@ -1332,3 +1332,20 @@ The final lines contain the completion-report verification rule. This corrects t
 **Scope:** Addendum remains unchanged because no missing permanent rule was identified. No runtime tests apply to this documentation task. No app, OAuth/security control, credential, Worker, deployment, database, VPS, Tailscale, Funnel, or network setting was changed.
 
 **Next exact action:** Commit this Master record, verify its new SHA and true-EOF content, then update START_HERE one final time with that verified Master SHA and read it back. After that, refresh the Project's three Source snapshots and Edit instructions if the Project UI is accessible; otherwise report the exact user-facing refresh steps as Pending.
+
+
+## 45. 2026-12-21 — Browser workflow correction and documentation refresh pre-action checkpoint
+
+**User request:** Resume the unfinished work from the previous chat. The pending scope is to strengthen the browser procedure so GitHub is searched for the exact target repository and the correct result is clicked; explicitly require visible Chrome Back, Forward, and Reload controls where relevant; refresh the three Project Source snapshots and Project Edit instructions when the Project UI is available; then resume the separate MCP/OAuth investigation from its last verified checkpoint.
+
+**Current repository preflight — Verified from GitHub main:** Latest repository commit is `ffb28b4ec40f59d305910164ac0ee56ee492d381`. Current file blob SHAs: START_HERE `89f2297a5c6081ae9fe9286a153eb6ab0b0d4b23`; Master `8705b255c964d9deec5931a75f43b66fb688f69d`; Continuity Addendum `5953f7ddf45873be46cecb2bc9eebe82871a92af`; Playbook `2eb2d4b371cd67c775e2c32e48206cf491c3664c`; Project Instructions `d27bfdcd94fd80466aff654464b242d67879be88`.
+
+**Source and checkpoint findings:** START_HERE's latest pointer identifies Master Section 44 and records Project Source/Project Edit refresh as pending. The Master true EOF is Section 44. The Addendum already contains a broad visible-interaction rule in Section 10, but does not explicitly require search-result verification/clicking or Chrome toolbar Back/Forward/Reload. Playbook Section 5 and Project Instructions step 5 likewise lack those explicit requirements. The Project Source attachments were not available through the current Files search surfaces, so attachment-to-main comparison is **Unavailable / Pending**, not assumed unchanged.
+
+**Browser correction evidence:** The previous attempt searched a generic GitHub homepage result and briefly opened an unrelated repository. That did not satisfy the target-repository criterion. In this continuation, the authenticated Chrome window visibly shows the exact repository breadcrumb `gaganbabug5robotics / plugin`, branch `main`, and the Master File editor. This verifies the correct repository and branch for the documentation task.
+
+**Bounded plan:** First commit and read back this pre-action checkpoint. Then update Playbook Section 5 with explicit search-first, click-result, account/repository/branch verification, toolbar navigation, and fresh screenshot requirements. Update Project Instructions concisely while keeping the complete file <=8,000 characters and targeting <=7,700. Append a durable clarification to the Addendum only if it adds a distinct permanent rule. Append exact outcomes to Master, commit/read back Master first, then update START_HERE with the verified Master SHA in a separate commit/read-back. Finally refresh the three Project Sources and Project Edit instructions through the visible Project UI if accessible.
+
+**Safety/scope:** This is documentation-only. No OAuth/Origin/CSRF control, credential, Worker, app registration, deployment, database, VPS, Tailscale, Funnel, or network setting is authorized to change. MCP/OAuth investigation remains separate and must retain all existing security protections; production deployment requires separate approval.
+
+**Status before action:** Repository and current documentation state verified. No documentation change from this checkpoint has yet been committed. The next action is to commit this Master checkpoint and independently verify the exact commit and EOF content.
