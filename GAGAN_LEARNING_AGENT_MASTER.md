@@ -1292,3 +1292,30 @@ Status: Typecheck of the Box workspace copy passed. Production source provenance
 **What remains unchanged:** `PROJECT_INSTRUCTIONS.md` was not edited in this step. No Source file, OAuth/security control, credential, Worker, deployment, database, VPS, Tailscale, Funnel, or network configuration was changed. No runtime test was run; this is documentation-only work.
 
 **Next exact action:** Correct the Markdown formatting of `DETAILED_WORKFLOW_PLAYBOOK.md`, commit the correction, and independently read back the complete file and new SHA before recording the final task result.
+
+
+## 43. 2026-12-21 — Playbook Markdown formatting correction verified
+
+**Correction:** Replaced the malformed first draft of `DETAILED_WORKFLOW_PLAYBOOK.md` with a clean copy generated from the committed content after removing the unintended leading indentation. The corrected file was uploaded through the authenticated GitHub UI and committed to `main` as `ba33f1e28c401e4d15a44171f832e9642e79afa0`.
+
+**Independent read-back — Verified:** The raw file from `main` is 14,211 characters and 148 lines. It contains the title and all ten numbered section headings at column zero:
+1. Session bootstrap and source reconciliation
+2. Incoming files and requirement extraction
+3. Repository and runtime inspection
+4. Safe planning, approvals, and secret handling
+5. Visible browser and desktop procedure
+6. Execution, recovery, and checkpoints
+7. Testing and evidence standards
+8. GitHub documentation updates and read-back
+9. Self-audit and continuous improvement
+10. Completion report
+
+The final lines contain the completion-report verification rule. This corrects the formatting defect recorded in Section 42; the first draft and its commit remain in Git history.
+
+**Root-cause learning:** Typing long multiline Markdown into GitHub's editor caused unwanted indentation in list contexts. Preparing the complete file in a local text file and using the visible GitHub upload UI preserved exact leading whitespace. This was validated by raw read-back. For future long Markdown replacements, prefer a verified local file plus visible upload over simulated character-by-character multiline typing.
+
+**Validation:** Documentation structure and exact raw GitHub read-back passed. No runtime tests apply. `PROJECT_INSTRUCTIONS.md` was fetched from main and contains 7,110 characters, below the 8,000-character cap and the 7,700 target.
+
+**Scope unchanged:** No Source content other than this Master record was modified yet; START_HERE still needs a separate resume-pointer update after this Master commit is verified. No code, OAuth/Origin control, credentials, Worker, deployment, database, VPS, Tailscale, Funnel, or network configuration was changed. The Addendum was not changed because its existing permanent rules already cover this workflow.
+
+**Next exact action:** Commit this Master entry and read it back; then update START_HERE in a separate commit with the verified Master SHA. Do not add the playbook as a fourth Project Source; the three Source files remain unchanged in role.
