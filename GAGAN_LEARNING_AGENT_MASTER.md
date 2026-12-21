@@ -1259,3 +1259,21 @@ No Worker code, OAuth security control, secret, database, app registration, depl
 Next exact action: establish an authenticated, trustworthy source export or Git repository for the deployed Worker, then add isolated regression tests for redirect allowlisting, consent cookie binding, one-time handle replay/expiry, password handling, scope validation, and Origin/CSRF checks. Do not change Origin validation or other OAuth protections without a specific user approval after reviewing the security trade-off. Do not deploy without separate approval. Repair Master File chronology/formatting only through a complete-content-safe append-only procedure, then update START_HERE with the newest verified Master commit.
 
 Status: Typecheck of the Box workspace copy passed. Production source provenance, ChatGPT reconnect, authenticated MCP operation, automated regression tests, and documentation correction remain pending.
+
+
+## 41. 2026-12-21 — Playbook creation pre-action checkpoint
+
+**User request:** The user approved continuing the documentation split: keep `PROJECT_INSTRUCTIONS.md` short (below 8,000 characters), create `DETAILED_WORKFLOW_PLAYBOOK.md` for operational detail, and load relevant playbook sections when needed.
+
+**Source preflight — Verified from GitHub main:**
+- Latest repository commit before this checkpoint: `144dbf0eee472d21e26f118c661a5ef683710780` (PROJECT_INSTRUCTIONS.md revision).
+- - Read `START_HERE.txt`, the full `GAGAN_LEARNING_AGENT_MASTER.md` through its true EOF (Section 40), and `GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md`.
+  - - `START_HERE.txt` requires a pre-action Master record before meaningful actions and an after-action record before the next meaningful step.
+    - - The current Master file has an existing placement defect: Section 25 appears before the original title; Section 39 has formatting/indentation drift. Section 40 is the true chronological EOF. Do not rewrite, reorder, or delete historical content as part of this task.
+      - - The Addendum already contains source-of-truth, duplicate-check, append-only, visible UI verification, and commit/read-back rules. No new permanent rule is justified solely by this task.
+       
+        - **Current procedure file:** `PROJECT_INSTRUCTIONS.md` was read from main after commit `144dbf0eee472d21e26f118c661a5ef683710780`. It explicitly references `DETAILED_WORKFLOW_PLAYBOOK.md` and lists the operational sections expected there. Its length will be counted exactly before any later edit; this checkpoint does not change it.
+       
+      - **Planned bounded action:** Create the missing `DETAILED_WORKFLOW_PLAYBOOK.md` on main using the authenticated GitHub browser UI. The playbook will contain procedural guidance only (file intake, source/repo reconciliation, GUI/browser work, approvals/secrets, recovery/checkpoints, testing/evidence, documentation commits/read-back, self-audit and reporting). It will not replace or rewrite the three Sources.
+    - **Safety and scope:** No app, OAuth/Origin control, credentials, Worker, deployment, database, VPS, Tailscale, Funnel, or network configuration is in scope. No runtime tests are applicable to a procedural Markdown file; validate structure, completeness, and exact GitHub read-back instead.
+  - **Status before action:** Pre-action checkpoint drafted in the authenticated GitHub editor. Commit/read-back verification is required before creating the playbook.
