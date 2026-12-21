@@ -257,3 +257,16 @@ Current verified task state:
 Previously verified documentation commits remain: PROJECT_INSTRUCTIONS.md 7184761efdc780b2e942c5caee084414de65dcf8 (7,624 characters); DETAILED_WORKFLOW_PLAYBOOK.md 45b62a0e2084a090e2a83ecbc5d0bca046375ad9; Continuity Addendum 5e112c9366d92191011a7e1abc08b5af01df756f. Master latest commit is f1422ec75ddb1fb6b5a4f0747acfc0a09c4917cb.
 
 NEXT USER ACTIONS: Complete the supported reconnect/login/approval flow for Gagan Learning Agent Test in ChatGPT; open the intended Gagan Learning Agent Project in the correct ChatGPT account/workspace. Never share password/OTP in chat. After the reconnect is completed, verify fresh connected state and tools/list before attempting read-only agent_status. Continue read-only source-provenance investigation; no production/security changes without explicit approval.
+
+
+LATEST VERIFIED RESUME POINTER — 2026-12-21 (supersedes previous pointers)
+
+Latest verified GAGAN_LEARNING_AGENT_MASTER.md commit: de6206d3029a84c54947e129e74f3ee542698f39. This commit appends Section 54 at the true EOF and records recovery of the active Cloudflare Worker bundle plus the exact Origin-guard branch matching the user's reported “Request rejected” error. Re-read the complete Master through true EOF before resuming.
+
+New verified diagnostic artifact (Box workspace only; not a GitHub source file): /workspace/cloudflare-worker-bundle.js, 1,555,584 bytes, SHA-256 ac57f749f857176c0bfba99917bdbbcf5bd68bbaf82564f43298dfe10e374d98; Node syntax check passed. This is a deployed bundle, not original maintainable source. The sourceMappingURL references index.js.map, which remains unrecovered.
+
+Current diagnosis: the exact short Request rejected message is emitted by POST /authorize when Origin is absent or differs from the Worker request URL origin. The actual request Origin value has not been observed, so missing vs null vs mismatched remains unverified. A separate HMAC-bound __Host-consent cookie check and password/one-time-handle/redirect/scope checks also exist. Do not bypass or weaken any of them. No production Worker code, secret, database, permission, deployment, or network setting was changed.
+
+Next steps: recover index.js.map/original source read-only; establish maintainable source and negative regression tests; obtain explicit approval before any security-sensitive compatibility change; obtain separate production deployment approval. Do not retry the declined ChatGPT app tool path until the user completes supported Reconnect/login/approval. The Vps app is the same app previously named Gagan Learning Agent Test.
+
+Project Source snapshots and Project Edit instructions remain unrefreshed because the intended Project is not visible in the Box Chrome account. No authenticated MCP tools, memory operations, or VPS bridge are verified.
