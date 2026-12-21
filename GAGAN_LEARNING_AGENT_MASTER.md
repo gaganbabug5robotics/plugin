@@ -1183,3 +1183,19 @@ This follow-up records the separate GitHub commits for all documentation updates
       - **Security / scope:** No credentials, tokens, passwords, OAuth values, or API keys were entered or recorded. No VPS configuration, MCP security control, deployment, or application code was changed in this desktop-close/documentation sequence.
     - **Next exact step:** Commit this Master File entry, reopen it from `main`, verify the exact heading and appended text plus commit SHA; then update and verify the Addendum and START_HERE in separate commits.
     - 
+
+
+## 2026-12-21 — Documentation synchronization completion after popup recovery
+
+**Verified follow-up commits:**
+- The Master File entry documenting the recovery-loop update and the popup-close correction was committed to `main` as `24f3a603259ee9c29d6f4444c1c92d50c8e92522`. The reopened file page showed this as its latest commit and displayed the new chronological section.
+- - The Addendum's durable desktop interaction and evidence-based recovery rules were committed to `main` as `e58711c439194d5591d4eefb20c326dbcea34373`. The reopened file page showed the new section and latest commit.
+  - - START_HERE's resume checkpoint and canonical three-Source clarification were committed to `main` as `376d1b95ab55e1fb5822a083bc4cb4898031565e`. The reopened file was read through its final lines; the new checkpoint lists the three documentation commit SHAs and current pending MCP work.
+    - - PROJECT_INSTRUCTIONS.md remains verified at `ba5c853c1200cf2f823a29e4f5d151b357849f8e`, including task recovery and self-improvement loops.
+     
+      - **Final audit of this documentation task:** The procedure file, append-only Master File, durable Addendum rule, and START_HERE resume pointer have each been updated in separate commits. Each commit was confirmed from the authenticated GitHub main-branch UI after saving. No earlier history was intentionally deleted or overwritten. No application code, Worker source, credentials, OAuth security control, lockout setting, deployment, VPS, Tailscale, Funnel, or network configuration was changed.
+     
+    - **Desktop close result:** Verified. The Xfce Open Files popup was closed by clicking its actual top-right X after a fresh screenshot; the tool reported the popup closed and the GitHub editor in front. The earlier clicks below the X were unsuccessful and remain recorded as such.
+  - **Remaining project work:** ChatGPT Project Edit instructions and Project Sources have not been changed or verified in the ChatGPT Project UI during this task. The user still needs to paste the procedure-only PROJECT_INSTRUCTIONS.md into Edit instructions and attach only START_HERE.txt, GAGAN_LEARNING_AGENT_MASTER.md, and GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md as Sources if that UI update has not already been performed. The custom MCP/OAuth end-to-end connection remains a separate unresolved task; do not claim it works.
+- **Next exact step:** Refresh/reopen START_HERE after this Master File commit and update its latest Master File SHA pointer to the new commit produced by this entry. Then, if authorized and available, verify the ChatGPT Project Edit instructions and exactly three Sources in the Project UI. Resume MCP diagnosis only from the latest verified project record and preserve all security boundaries.
+- 
