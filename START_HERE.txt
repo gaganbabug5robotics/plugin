@@ -221,3 +221,8 @@ NEXT EXACT TASKS:
 5. Continue the project recovery loop: bounded action, independent verification, exact chronological Master record, commit, and read-back before the next meaningful action.
 
 Project UI refresh and MCP/OAuth continuation are still PENDING. No Project Source or Edit instructions UI update has been verified in this session.
+
+
+POINTER FORMATTING CLARIFICATION — 2026-12-21
+
+The preceding resume pointer says `Sections 4551` because the browser editor omitted the range dash during typing. The intended text is `Sections 45 through 51`. This clarification supersedes only that wording; the verified Master commit remains `79eb501e077c1f1ad8987e1ed7d998162e04e48d`. The exact pending tasks remain the three Project Source refreshes, pasting the current PROJECT_INSTRUCTIONS.md into Project Edit instructions, and then resuming the separate MCP/OAuth investigation without weakening security controls.
