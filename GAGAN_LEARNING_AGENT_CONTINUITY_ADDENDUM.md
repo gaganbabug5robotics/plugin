@@ -144,3 +144,8 @@ Use `PROJECT_INSTRUCTIONS.md` as the detailed operating contract and paste only 
 **Validation:** The popup disappearance was confirmed by the desktop tool's returned state identifying the GitHub editor as the front window and reporting the popup closed. The Master File chronology records the same event. Future desktop actions must use fresh-state verification.
 
 **Status:** This durable rule is appended here. Commit and independent read-back verification are required before marking this Addendum update Saved / Verified.
+
+
+## 2026-12-21 — Pre-write duplicate check and source-of-truth rule
+
+Before adding any new project fact, instruction, decision, test result, failure, or progress update, first compare it against the available conversation history and the latest `main` versions of all three canonical Source files (`START_HERE.txt`, `GAGAN_LEARNING_AGENT_MASTER.md`, and `GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md`). Read the relevant files through their true end and inspect the latest existing progress entry. Classify the information as already recorded, new, a correction, or conflicting/outdated. Do not create duplicate entries. If already recorded, append only genuinely new evidence or a dated clarification when useful; never silently rewrite historical records. Put durable workflow rules in this Addendum, chronological project facts/results in the Master File, and the current resume pointer in START_HERE when it changes. After any GitHub write, reopen the exact file from `main` and verify the saved text and commit SHA. If access, write permission, full-file integrity, or read-back verification is unavailable, report the update as Pending and do not claim it was saved.
