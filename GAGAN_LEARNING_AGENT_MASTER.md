@@ -1148,3 +1148,18 @@ This follow-up records the separate GitHub commits for all documentation updates
     - No Cloudflare Worker source, OAuth/security configuration, credentials, database, deployment, VPS, Tailscale, Funnel, or network setting was changed. OAuth authenticated tool execution and the separate VPS MCP bridge remain unverified/blocked as recorded earlier.
   - Current status: documentation system and continuity pointers committed and read back; ChatGPT Project Edit instructions / Project Files setup remains WAITING_FOR_USER because the active Project settings were not edited by this GitHub browser session.
 - Next exact action: User pastes Section 0 of `PROJECT_INSTRUCTIONS.md` into the active ChatGPT Project's Edit instructions field and uploads all four current canonical files under Project Files. At the next task, verify those Project attachments against latest GitHub `main`.
+
+
+## 38. 2026-12-21 — Separated operating procedure from project Sources
+
+**User clarification:** The user wants `PROJECT_INSTRUCTIONS.md` to contain only ordered instructions describing how ChatGPT should work, while the other three files remain Project Sources containing project knowledge and continuity information.
+
+**Change:** Replaced the mixed instructions/reference document with a procedure-only document. It now gives the required sequence: understand task; read the three Sources; inspect current GitHub/code/runtime state; plan the smallest safe change; execute carefully; test and independently verify; append the Master File record; commit and read back GitHub changes; report results. It explicitly says not to place project facts, technical descriptions, history, research, or current status in the Instructions file. It defines the roles of the three Sources without duplicating their contents.
+
+**Verification:** Reopened `PROJECT_INSTRUCTIONS.md` on GitHub main after commit `9986a632954bdd588daca5a0e30c0caf0410e069`. The heading is now `Gagan Learning Agent  Operating Instructions`; the page shows the purpose, ordered steps 19, and Source file roles. This is documentation read-back, not a runtime test.
+
+**Source arrangement:** `START_HERE.txt`, `GAGAN_LEARNING_AGENT_MASTER.md`, and `GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md` remain the three Source documents. This entry is added to the Master File as the chronological record of the user's clarification and the correction.
+
+**Not done:** The active ChatGPT Project Edit instructions field and Project Files were not changed in this GitHub browser session. User still needs to paste the procedure-only text into Edit instructions and attach the three Source files there. No code, OAuth, deployment, credentials, or VPS configuration was changed.
+
+**Next exact action:** Update `START_HERE.txt` with the new latest Master checkpoint after this entry is committed, then ask the user to paste `PROJECT_INSTRUCTIONS.md` into Edit instructions and upload only the other three files as Sources.
