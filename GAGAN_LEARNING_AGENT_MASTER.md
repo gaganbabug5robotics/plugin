@@ -1163,3 +1163,23 @@ This follow-up records the separate GitHub commits for all documentation updates
 **Not done:** The active ChatGPT Project Edit instructions field and Project Files were not changed in this GitHub browser session. User still needs to paste the procedure-only text into Edit instructions and attach the three Source files there. No code, OAuth, deployment, credentials, or VPS configuration was changed.
 
 **Next exact action:** Update `START_HERE.txt` with the new latest Master checkpoint after this entry is committed, then ask the user to paste `PROJECT_INSTRUCTIONS.md` into Edit instructions and upload only the other three files as Sources.
+
+
+## 2026-12-21 — Recovery-loop update and desktop popup close correction
+
+**Context:** The user asked to restore the previous task-execution and self-improvement loops in `PROJECT_INSTRUCTIONS.md`. The updated instructions include the task sequence `Task → Start → Skill (when useful) → Execute → Error Check → ChatGPT Upgrade → Resume → Task Complete`, the recovery cycle `Execute → Verify → Diagnose → Upgrade → Resume`, checkpoint/resume rules, bounded retries, independent acceptance checks, and a self-audit/improvement cycle.
+
+**Verified repository update:** The user confirmed the GitHub commit action. The authenticated GitHub page was inspected and the updated `PROJECT_INSTRUCTIONS.md` on `main` was verified at commit `ba5c853c1200cf2f823a29e4f5d151b357849f8e`. This confirms the procedure-file update only; it does not by itself confirm that the Master File, Addendum, or START_HERE pointer were synchronized.
+
+**Desktop popup incident and correction:**
+- A newly opened Xfce “Open Files (on main)” dialog was visible over the GitHub Master File editor.
+- - The first attempted clicks were below the dialog's actual top-right close icon. A subsequent desktop-state check showed the dialog was still open. Therefore those attempts were **Failed / not closed** and must not be counted as success.
+  - - After inspecting a fresh screenshot, the actual X close icon was identified at approximately screenshot coordinate (827, 161). A click was sent at that location.
+    - - The tool then explicitly reported closed a window; menu closed and that the front window was the GitHub Master File editor. This is **Verified closed** for the Open Files popup. The main GitHub editor was left open and was not intentionally closed.
+      - - Prevention: before clicking a window control, inspect a fresh screenshot and locate the actual icon in that screenshot; after clicking, re-check the visible window list/state. Never infer closure from a click being sent.
+       
+        - **Current continuity status:** `PROJECT_INSTRUCTIONS.md` loop update is Verified at the commit above. The remaining synchronization workappend this event to the Master File, update the Addendum with the durable interaction/verification rule if appropriate, update START_HERE with the current resume pointer, and independently verify each commitmust be completed separately. Do not mark those files synchronized until their own GitHub commits and read-backs are verified.
+       
+      - **Security / scope:** No credentials, tokens, passwords, OAuth values, or API keys were entered or recorded. No VPS configuration, MCP security control, deployment, or application code was changed in this desktop-close/documentation sequence.
+    - **Next exact step:** Commit this Master File entry, reopen it from `main`, verify the exact heading and appended text plus commit SHA; then update and verify the Addendum and START_HERE in separate commits.
+    - 
