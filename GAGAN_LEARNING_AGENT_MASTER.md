@@ -1011,3 +1011,17 @@ Pre-action state: No Connect click has yet been performed on this page. No autho
 Planned safe test: Click only the enabled Connect button on the old Test app to begin a fresh supported authorization flow. Observe whether ChatGPT opens a new authorization/consent page. If a private password or account security challenge appears, pause for the user to complete it privately. Do not bypass CAPTCHA/2FA/Origin/state/cookie checks. After user consent, verify callback, token exchange, authenticated MCP initialize, notifications/initialized, tools/list, and agent_status in order. Do not call tools unless the app is shown as connected and the tool appears in the connected tool list. If the flow fails, capture the exact UI error and stop before modifying backend security or app metadata.
 
 Current state: PRE-ACTION RECORDED. Old Test app Connect entry point is visible and enabled; fresh authorization has not yet started. Current vps app remains blocked. Historical Test app tool success is verified but its present connected state is not.
+
+29. 2026-12-21 — Fresh Connect succeeded for historical Test app; tool refresh pre-action
+
+Connect action result (Verified visible UI):
+- On the distinct “Gagan Learning Agent Test” app public listing, clicked the enabled “Connect” button once. The button briefly changed to “Connecting”, then the listing returned to “Try in chat”.
+- Opened Settings for the exact same app ID plugin_asdk_app_6b282d29b4f481919b71853c62fa0c68. Settings now shows a “Disconnect” button, “Connected on Dec 21, 2026”, and the expected MCP URL https://gagan-learning-agent-mcp.gaganbabug5robotics.workers.dev/mcp.
+- This is strong UI evidence that the old Test app has been reconnected through a fresh flow. The UI did not expose an authorization code/token, and no credential value was entered or recorded in chat. The current “Gagan Learning Agent vps” app remains a separate registration and its Connect control remains disabled.
+- No password, token, cookie, OAuth code, secret, or 2FA value was entered by the assistant. No security check was bypassed. No Remove/Delete, app metadata edit, Worker deployment/config/secret, D1/KV, lockout, VPS, Tailscale, Funnel, or network change was made.
+
+Verification boundary: Settings “Connected on” + “Disconnect” confirms the app connection state in ChatGPT UI, but it does not yet prove authenticated MCP initialize, notifications/initialized, tools/list, or a tool call. Those protocol checks are still pending.
+
+Pre-action for next check: The same connected app Settings page shows “Refresh tools” with explanatory text “Load the latest tools from the app’s MCP server” and an enabled “Refresh tools” button. This is a non-destructive tool-discovery refresh and is the next safe action. No Refresh tools click has yet been performed. Click it once, capture the result, then inspect the available connected tools before calling agent_status. If Refresh tools fails, record its exact UI error and do not change Worker security/configuration speculatively.
+
+Current status: Connected in ChatGPT UI (Verified); MCP protocol and tool discovery (Pending); agent_status execution (Pending); VPS bridge (Pending and separate). The original vps app's disabled Connect problem remains unresolved.
