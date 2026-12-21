@@ -1025,3 +1025,17 @@ Verification boundary: Settings “Connected on” + “Disconnect” confirms t
 Pre-action for next check: The same connected app Settings page shows “Refresh tools” with explanatory text “Load the latest tools from the app’s MCP server” and an enabled “Refresh tools” button. This is a non-destructive tool-discovery refresh and is the next safe action. No Refresh tools click has yet been performed. Click it once, capture the result, then inspect the available connected tools before calling agent_status. If Refresh tools fails, record its exact UI error and do not change Worker security/configuration speculatively.
 
 Current status: Connected in ChatGPT UI (Verified); MCP protocol and tool discovery (Pending); agent_status execution (Pending); VPS bridge (Pending and separate). The original vps app's disabled Connect problem remains unresolved.
+
+30. 2026-12-21 — Refresh tools failure after app reconnect; controlled retry plan
+
+Action performed (Verified): On the reconnected Gagan Learning Agent Test app Settings page (app ID plugin_asdk_app_6b282d29b4f481919b71853c62fa0c68), clicked the enabled “Refresh tools” control once. ChatGPT displayed the exact error: “Couldn't update the app. Try again”. The page still showed “Disconnect” and “Connected on Dec 21, 2026”. No tool list or successful refresh confirmation was displayed.
+
+Interpretation: OAuth/app connection UI state is Connected, but tool refresh failed. This does not prove the Worker MCP server is down; the failure could be at tool-discovery transport, MCP handshake/protocol, a ChatGPT refresh request, or another transient platform issue. Root cause is unknown. Do not claim tools/list or agent_status succeeded.
+
+What remains verified: old Test app's fresh Connect transitioned to Settings “Disconnect” + “Connected on Dec 21, 2026”. What is not verified: callback/token exchange internals, authenticated MCP initialize, notifications/initialized, tools/list, agent_status. The current separate Gagan Learning Agent vps app remains Connect-disabled.
+
+What was not changed: No disconnect, Remove/Delete, app recreation, metadata edit, secret/password change, Worker code/deployment, D1/KV mutation, ENABLE_LOCKOUT change, VPS/Tailscale/Funnel/network change, or security bypass. No credentials were exposed or entered in chat.
+
+Pre-action for one controlled retry: Reopen the same Test app Settings page, verify it still shows Disconnect/Connected, then click Refresh tools once more after a fresh page load. Capture the exact outcome. If the same error repeats, stop repeated UI retries and move to evidence-based diagnostics of the Worker endpoint/ChatGPT MCP discovery path without exposing secrets. Do not call agent_status until the tools are actually visible.
+
+Current status: Connected in ChatGPT UI (Verified); Refresh tools failed once; MCP protocol/tools discovery pending; agent_status pending; VPS bridge pending and separate.
