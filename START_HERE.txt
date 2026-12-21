@@ -241,3 +241,19 @@ Latest verified documentation commits:
 Current Project UI blocker: Box Chrome's signed-in ChatGPT home showed account `Gagan` / `Free` and Projects `No projects`. A Cloudflare interstitial was cleared only by one normal visible Reload; no human-verification checkbox was clicked or bypassed. No Project Sources or Edit instructions were changed. The correct Project may be under another account/workspace; do not assume.
 
 Next user action: Open the intended Gagan Learning Agent Project in Box Chrome, or switch to the account/workspace that contains it. Then refresh ONLY START_HERE.txt, GAGAN_LEARNING_AGENT_MASTER.md, and GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md as Project Sources; paste the exact current PROJECT_INSTRUCTIONS.md into Project Edit instructions. Do not add Playbook or Project Instructions as a fourth Source. After this UI work is verified, resume MCP/OAuth from Master Section 40 and later notes. Current MCP/OAuth remains unverified end-to-end; do not weaken Origin/CSRF/OAuth protections or change Worker source, credentials, permissions, production deployment, VPS, Tailscale, Funnel, or network settings without explicit approval.
+
+
+LATEST VERIFIED RESUME POINTER — 2026-12-21 (supersedes previous pointers)
+
+Latest verified GAGAN_LEARNING_AGENT_MASTER.md commit: f1422ec75ddb1fb6b5a4f0747acfc0a09c4917cb. This commit appends Section 53 at the true EOF and records the latest MCP read-only diagnostics, the explicit ChatGPT reconnect/approval blocker, the Cloudflare source-provenance blocker, and Project UI access status. Read the full Master through its true EOF before resuming.
+
+Current verified task state:
+- Public Worker GET /health and OAuth authorization/protected-resource metadata return HTTP 200; unauthenticated GET /mcp returns expected HTTP 401 Bearer challenge. These checks do not prove authenticated MCP.
+- ChatGPT Settings shows Gagan Learning Agent Test Connected, but a fresh Try in chat says its connection expired. User chose Not now; ChatGPT explicitly declined this tool path and says not to invoke it again. Wait for the user to complete supported Reconnect/login/approval before another tool attempt.
+- Cloudflare Production Worker gagan-learning-agent-mcp is active at version 1b1fe500, deployed from Dashboard rather than a verifiable Git commit. No trusted source export/repository is available yet. Do not change code or deploy until source provenance and regression tests are established and separate approval is obtained.
+- Box Chrome ChatGPT account Gagan / Free shows Projects “No projects”. Project Source snapshots and Project Edit instructions are still not refreshed. User must open the intended Gagan Learning Agent Project in the correct account/workspace before those updates.
+- No Worker code, secrets, OAuth/Origin/CSRF controls, D1/KV, app registration, production deployment, VPS, Tailscale, Funnel, or network settings were changed. Authenticated MCP tools, memory operations, and VPS bridge remain unverified.
+
+Previously verified documentation commits remain: PROJECT_INSTRUCTIONS.md 7184761efdc780b2e942c5caee084414de65dcf8 (7,624 characters); DETAILED_WORKFLOW_PLAYBOOK.md 45b62a0e2084a090e2a83ecbc5d0bca046375ad9; Continuity Addendum 5e112c9366d92191011a7e1abc08b5af01df756f. Master latest commit is f1422ec75ddb1fb6b5a4f0747acfc0a09c4917cb.
+
+NEXT USER ACTIONS: Complete the supported reconnect/login/approval flow for Gagan Learning Agent Test in ChatGPT; open the intended Gagan Learning Agent Project in the correct ChatGPT account/workspace. Never share password/OTP in chat. After the reconnect is completed, verify fresh connected state and tools/list before attempting read-only agent_status. Continue read-only source-provenance investigation; no production/security changes without explicit approval.
