@@ -338,3 +338,10 @@ Next: recover/verify maintainable Worker source and exact D1 migrations; complet
 POINTER SHA CLARIFICATION — 2026-12-21
 
 The Master File commit referenced immediately above as d58cfb1 has full SHA d58cfb1ceabe3622893dd48599dc498e750327da, independently verified on its GitHub commit page. The START_HERE pointer update is commit d2d4253963e898f41731f1c3023a1acbfec5dc5e. This clarification supersedes the phrase “full SHA to be confirmed” in the preceding pointer. OAuth end-to-end remains Pending.
+
+
+LATEST VERIFIED RESUME POINTER — 2026-12-21 (current bundle comparison)
+
+Latest verified GAGAN_LEARNING_AGENT_MASTER.md commit: 757fcd0fa4a599e87135664806bb3ca1481fd865. Section 66 records recovery of the current active Production Worker editor bundle, version 8b6b7ed8, and byte comparison with the isolated candidate. The current active bundle SHA-256 is ac57f749f857176c0bfba99917bdbbcf5bd68bbaf82564f43298dfe10e374d98; the candidate differs at exactly the two reviewed Origin/HMAC guard locations. The local consent flow produced a callback redirect containing a synthetic code, but the local token-exchange tool call was blocked before execution. No token exchange or authenticated MCP result exists.
+
+Next: preserve the candidate as local-only. Do not deploy. Obtain the maintainable Worker source and original D1 migrations, then continue only with a supported safe local OAuth token-test path. Current Production version observed in Cloudflare editor: 8b6b7ed8. ChatGPT MCP remains unverified.
