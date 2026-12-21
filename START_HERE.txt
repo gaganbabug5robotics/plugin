@@ -122,3 +122,21 @@ The latest Master File entry is Section 38, committed as dc5e1699d4d88a89bf2609c
 
 SOURCE ATTACHMENT CLARIFICATION — 2026-12-21
 This supersedes earlier historical text in this file that suggested uploading all four documents as Sources. In the ChatGPT Project, paste PROJECT_INSTRUCTIONS.md into Edit instructions. Upload ONLY these three files under Sources/Project Files: START_HERE.txt, GAGAN_LEARNING_AGENT_MASTER.md, and GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md. PROJECT_INSTRUCTIONS.md is the procedure/instructions document, not a Source knowledge file. Keep checking GitHub main because Project uploads are snapshots.
+
+
+CURRENT RESUME CHECKPOINT — 2026-12-21
+
+Latest verified documentation updates on main:
+- PROJECT_INSTRUCTIONS.md: recovery/task loop and self-audit improvement cycle restored and verified at commit ba5c853c1200cf2f823a29e4f5d151b357849f8e.
+- GAGAN_LEARNING_AGENT_MASTER.md: chronological record of the loop restoration, popup-close error/correction, and verified close result appended and verified at commit 24f3a603259ee9c29d6f4444c1c92d50c8e92522.
+- GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md: durable fresh-screenshot, exact-control targeting, post-action state verification, and evidence-based retry rules appended and verified at commit e58711c439194d5591d4eefb20c326dbcea34373.
+
+Desktop incident status: The Xfce “Open Files (on main)” popup is closed. Earlier clicks landed below the actual X and did not close it; after inspecting a fresh screenshot, the actual top-right X was clicked and the tool confirmed closed a window. The GitHub editor remained open. Do not repeat the failed coordinates; always inspect fresh screen state before desktop actions.
+
+Next exact project steps:
+1. Continue any remaining review of these four canonical files; do not claim Project Edit instructions or Project Sources were changed in the ChatGPT UI unless that UI is actually updated and verified.
+2. Keep the three Sources limited to START_HERE.txt, GAGAN_LEARNING_AGENT_MASTER.md, and GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md. PROJECT_INSTRUCTIONS.md belongs in the ChatGPT Project Edit instructions field, not as a fourth Source.
+3. Resume the separate ChatGPT custom MCP connection investigation from the latest Master File evidence. The Connect control was disabled and agent_status was unavailable in the selected chat; OAuth callback/token exchange/authenticated MCP initialize/tools/list/tools/call remain unverified. Do not infer a working connection.
+4. Do not change Worker source, OAuth/Origin security checks, credentials, lockout settings, VPS configuration, deployment, or other protected settings without the required user approval. Keep secrets out of chat and GitHub.
+5. For every meaningful action, use fresh visible state, record the exact result, append to Master File, and verify each file's commit by reopening it from main.
+
