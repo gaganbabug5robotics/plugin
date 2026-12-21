@@ -1277,3 +1277,18 @@ Status: Typecheck of the Box workspace copy passed. Production source provenance
       - **Planned bounded action:** Create the missing `DETAILED_WORKFLOW_PLAYBOOK.md` on main using the authenticated GitHub browser UI. The playbook will contain procedural guidance only (file intake, source/repo reconciliation, GUI/browser work, approvals/secrets, recovery/checkpoints, testing/evidence, documentation commits/read-back, self-audit and reporting). It will not replace or rewrite the three Sources.
     - **Safety and scope:** No app, OAuth/Origin control, credentials, Worker, deployment, database, VPS, Tailscale, Funnel, or network configuration is in scope. No runtime tests are applicable to a procedural Markdown file; validate structure, completeness, and exact GitHub read-back instead.
   - **Status before action:** Pre-action checkpoint drafted in the authenticated GitHub editor. Commit/read-back verification is required before creating the playbook.
+
+
+## 42. 2026-12-21 — Playbook first commit and formatting verification
+
+**Action completed:** Created `DETAILED_WORKFLOW_PLAYBOOK.md` through the authenticated GitHub browser UI and committed it to `main` as `6674409fbf64fef56fd5fba29e2bb7c72daa9ffd` (commit message: Add detailed workflow playbook for Gagan Learning Agent).
+
+**Independent read-back:** Fetched the committed raw file from `main`. It contains 16,437 characters and 148 lines. The first two headings render at column zero, but later section headings and list items are prefixed with increasing spaces. The raw content shows sections 3–10 nested under excessive indentation; only headings 1 and 2 are recognized as headings. This is a verified formatting defect in the first draft.
+
+**Diagnosis:** The file was entered as multiline text into GitHub's web editor. The editor appears to have auto-indented subsequent lines while simulating text entry. The exact trigger is not fully established, so treat editor auto-indent as the likely cause, not a proven internal mechanism. The playbook content is present but its Markdown structure is **Incomplete / needs correction**.
+
+**Recovery plan:** Preserve the first commit and its history. Prepare a clean local copy with auto-indent disabled or a paste/upload method that preserves leading whitespace exactly, then replace the current playbook through the visible GitHub UI and verify raw content: all ten section headings must begin at column zero, ordered list items must use consistent indentation, and the document must end with Section 10's final verification rule.
+
+**What remains unchanged:** `PROJECT_INSTRUCTIONS.md` was not edited in this step. No Source file, OAuth/security control, credential, Worker, deployment, database, VPS, Tailscale, Funnel, or network configuration was changed. No runtime test was run; this is documentation-only work.
+
+**Next exact action:** Correct the Markdown formatting of `DETAILED_WORKFLOW_PLAYBOOK.md`, commit the correction, and independently read back the complete file and new SHA before recording the final task result.
