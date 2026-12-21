@@ -106,3 +106,7 @@ Next step: Obtain explicit user approval for a narrowly scoped Origin:null compa
 
 NEW PROJECT INSTRUCTIONS (2026-12-21)
 Read PROJECT_INSTRUCTIONS.md first. Paste its Section 0 into this ChatGPT Project's Edit instructions field. Then read all four canonical files: PROJECT_INSTRUCTIONS.md, START_HERE.txt, GAGAN_LEARNING_AGENT_MASTER.md (through true EOF), and GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md. Upload all four current copies under this Project's Files. These uploads are snapshots and do not auto-sync; verify GitHub main at the start of each task. Continue from the latest Master File entry (Section 36 at this checkpoint).
+
+
+SUPERSEDING CHECKPOINT UPDATE — 2026-12-21
+The previous resume pointers above are historical. The latest Master File is now commit afd27a3bcd8ca8635357eff1eb30d1af569eb32d, which contains Section 36 at the true EOF. The latest START_HERE.txt pointer will itself be finalized by this commit; use GitHub main as the source of truth if any pointer conflicts.
