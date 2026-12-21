@@ -226,3 +226,18 @@ Project UI refresh and MCP/OAuth continuation are still PENDING. No Project Sour
 POINTER FORMATTING CLARIFICATION — 2026-12-21
 
 The preceding resume pointer says `Sections 4551` because the browser editor omitted the range dash during typing. The intended text is `Sections 45 through 51`. This clarification supersedes only that wording; the verified Master commit remains `79eb501e077c1f1ad8987e1ed7d998162e04e48d`. The exact pending tasks remain the three Project Source refreshes, pasting the current PROJECT_INSTRUCTIONS.md into Project Edit instructions, and then resuming the separate MCP/OAuth investigation without weakening security controls.
+
+
+LATEST VERIFIED RESUME POINTER — 2026-12-21 (supersedes previous pointer)
+
+Latest verified GAGAN_LEARNING_AGENT_MASTER.md commit: a5819e5e95f451afba750fa4dce021a379d3d6a7. This commit appends Section 52 at the true EOF. Sections 45 through 52 document the browser workflow corrections, all verified documentation commits, and the current Project UI blocker. Read the full Master through true EOF before resuming.
+
+Latest verified documentation commits:
+- PROJECT_INSTRUCTIONS.md: 7184761efdc780b2e942c5caee084414de65dcf8 (7,624 characters; within the 7,700 target and below 8,000).
+- DETAILED_WORKFLOW_PLAYBOOK.md: 45b62a0e2084a090e2a83ecbc5d0bca046375ad9 (Section 5 search-first and visible toolbar procedure).
+- GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md: 5e112c9366d92191011a7e1abc08b5af01df756f (permanent Section 13).
+- GAGAN_LEARNING_AGENT_MASTER.md: a5819e5e95f451afba750fa4dce021a379d3d6a7 (Section 52, latest true EOF).
+
+Current Project UI blocker: Box Chrome's signed-in ChatGPT home showed account `Gagan` / `Free` and Projects `No projects`. A Cloudflare interstitial was cleared only by one normal visible Reload; no human-verification checkbox was clicked or bypassed. No Project Sources or Edit instructions were changed. The correct Project may be under another account/workspace; do not assume.
+
+Next user action: Open the intended Gagan Learning Agent Project in Box Chrome, or switch to the account/workspace that contains it. Then refresh ONLY START_HERE.txt, GAGAN_LEARNING_AGENT_MASTER.md, and GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md as Project Sources; paste the exact current PROJECT_INSTRUCTIONS.md into Project Edit instructions. Do not add Playbook or Project Instructions as a fourth Source. After this UI work is verified, resume MCP/OAuth from Master Section 40 and later notes. Current MCP/OAuth remains unverified end-to-end; do not weaken Origin/CSRF/OAuth protections or change Worker source, credentials, permissions, production deployment, VPS, Tailscale, Funnel, or network settings without explicit approval.
