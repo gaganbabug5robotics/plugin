@@ -1360,3 +1360,16 @@ The final lines contain the completion-report verification rule. This corrects t
 **Unchanged / not yet done:** No Playbook, Project Instructions, Addendum, or START_HERE content has been changed in this next step. Project Source snapshots and Project Edit instructions remain unrefreshed. MCP/OAuth has not been resumed. No runtime/security/production/VPS changes or tests were performed.
 
 **Status:** Master pre-action checkpoint **Verified**. Documentation workflow edits and Project UI refresh are **Pending**; MCP/OAuth remains **Pending** at its recorded source-provenance and authenticated-session blockers.
+
+
+## 47. 2026-12-21 — Playbook visible-browser procedure updated and verified
+
+**Action completed — Verified:** Replaced only Section 5 of `DETAILED_WORKFLOW_PLAYBOOK.md` using a prepared local file and the visible GitHub Upload files workflow. Commit: `45b62a0e2084a090e2a83ecbc5d0bca046375ad9` (`Improve visible browser search and navigation workflow`). The local prepared file was `/workspace/DETAILED_WORKFLOW_PLAYBOOK.md` (16,115 bytes) and was also staged through the visible file chooser from `/home/user/Desktop/DETAILED_WORKFLOW_PLAYBOOK.md`.
+
+**Independent GitHub read-back — Verified:** Fresh fetch from `main` returned Playbook blob SHA `e106cd851906eb7df4f1d6b14c62d5dca4f5d74b`, 16,113 characters, 151 lines, and all ten numbered section headings. Section 5 now explicitly requires search-first behavior, inspecting and clicking the correct result, confirming account/repository/branch, using Chrome Back/Forward/Reload toolbar controls when relevant, refreshing screenshots after important actions, and stopping at login/2FA/CAPTCHA/permission boundaries without bypass. The original other sections were preserved in the prepared copy.
+
+**Next bounded action:** Update `PROJECT_INSTRUCTIONS.md` step 5 with a concise mandatory version of these same requirements. Count the complete file, including spaces and newlines, before commit; target <=7,700 and hard limit <8,000 characters. Then independently fetch/read back the committed file and record its exact SHA and character count.
+
+**Unchanged / Pending:** No Project Instructions, Addendum, START_HERE, or Project UI attachment/instructions content has been changed in this step. No OAuth/MCP, runtime, security-control, credential, production, database, VPS, Tailscale, Funnel, or network operation was performed. Runtime tests are not applicable to this procedural Markdown edit.
+
+**Status:** Playbook Section 5 update **Completed / Verified**. Project Instructions update, final Master/START_HERE synchronization, and Project UI refresh remain **Pending**.
