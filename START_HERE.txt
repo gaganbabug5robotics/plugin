@@ -157,3 +157,14 @@ Current MCP/OAuth status: Settings for Gagan Learning Agent Test show a Connecte
 Worker source status: The Box workspace /workspace/gagan-learning-cloudflare has no Git metadata, so its correspondence to the deployed Worker is unverified. Its source copy retains the strict Origin check. No tests or typecheck were run in this continuation; no source, security control, credentials, database, deployment, VPS, or network settings were changed.
 
 Next exact action: Establish a trustworthy GitHub source/commit identity for the deployed Worker and obtain fresh evidence for the ChatGPT authorization/setup failure. Keep Origin validation and all OAuth protections unchanged unless the user explicitly approves a reviewed security change. Add automated CSRF, cookie-binding, replay, password, redirect, and scope tests before any code change. Deployment requires separate explicit approval.
+
+
+CURRENT RESUME CHECKPOINT — 2026-12-21
+
+The latest verified Master File update is commit 92509c771d18f2a7135f232d2138229b42fb8c78. It appends Section 40 with the current remediation findings, typecheck result, and unresolved blockers. The latest verified Addendum commit remains 6c605901504745b789d4d12cdac2566f98308f5c.
+
+Current production Worker: gagan-learning-agent-mcp, active version 1b1fe500. Cloudflare shows its deployment source as Dashboard, not a GitHub commit. The Box workspace source copy has no Git metadata. Do not assume that copy is identical to production. The Box copy typecheck passed, but no automated tests or test files exist there.
+
+ChatGPT app Gagan Learning Agent Test: Settings still shows the MCP URL and Connected date, but Refresh tools returned “Couldn't update the app. Try again”, and the Call Agent Status Tool chat says the connection expired. No authenticated MCP initialize, tools/list, or agent_status execution is verified.
+
+Next exact action: obtain a trustworthy source export or Git repository identity for the active Worker. Then create and run isolated OAuth/CSRF regression tests. Do not weaken Origin, cookie, PKCE, redirect, scope, token, or replay protections without specific user approval. Do not deploy without separate explicit approval. Keep resolving the ChatGPT app reconnect failure and record each verified result in the Master File.
