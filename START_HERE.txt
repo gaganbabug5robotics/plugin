@@ -270,3 +270,14 @@ Current diagnosis: the exact short Request rejected message is emitted by POST /
 Next steps: recover index.js.map/original source read-only; establish maintainable source and negative regression tests; obtain explicit approval before any security-sensitive compatibility change; obtain separate production deployment approval. Do not retry the declined ChatGPT app tool path until the user completes supported Reconnect/login/approval. The Vps app is the same app previously named Gagan Learning Agent Test.
 
 Project Source snapshots and Project Edit instructions remain unrefreshed because the intended Project is not visible in the Box Chrome account. No authenticated MCP tools, memory operations, or VPS bridge are verified.
+
+
+LATEST VERIFIED RESUME POINTER — 2026-12-21 (supersedes previous pointers)
+
+Latest verified GAGAN_LEARNING_AGENT_MASTER.md commit: 39198d978fc35913744f5733b297c96d72d3331c. Re-read the complete Master through true EOF; latest entries are Sections 54 and 55. Section 55 records the verified START_HERE Section 54 pointer commit and clarifies the exact Origin-guard error wording.
+
+The active Worker bundle was recovered locally in Box at /workspace/cloudflare-worker-bundle.js (1,555,584 bytes; SHA-256 ac57f749f857176c0bfba99917bdbbcf5bd68bbaf82564f43298dfe10e374d98); syntax check passed. It is not original maintainable source. The exact short Request rejected page is emitted by POST /authorize when Origin is absent or does not exactly match the Worker URL origin. The actual header value is not yet observed. Preserve Origin, cookie-binding, password, one-time-handle, redirect, scope, and replay protections.
+
+Next: recover index.js.map/original source read-only, establish maintainable source and negative regression tests, then request explicit approval for any security-sensitive compatibility change and separate production deployment. Do not retry the declined ChatGPT tool path until the user completes supported Reconnect/login/approval. The app called Vps is the same app previously named Gagan Learning Agent Test.
+
+No Worker code/security control, secret, D1/KV data, app registration, production deployment, VPS, or network setting has been changed. Authenticated MCP, memory operations, and VPS bridge remain unverified. Project Source snapshots and Edit instructions remain pending because the intended Project is not visible in the current Box Chrome account.
