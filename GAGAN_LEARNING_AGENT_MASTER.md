@@ -1199,3 +1199,42 @@ This follow-up records the separate GitHub commits for all documentation updates
   - **Remaining project work:** ChatGPT Project Edit instructions and Project Sources have not been changed or verified in the ChatGPT Project UI during this task. The user still needs to paste the procedure-only PROJECT_INSTRUCTIONS.md into Edit instructions and attach only START_HERE.txt, GAGAN_LEARNING_AGENT_MASTER.md, and GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md as Sources if that UI update has not already been performed. The custom MCP/OAuth end-to-end connection remains a separate unresolved task; do not claim it works.
 - **Next exact step:** Refresh/reopen START_HERE after this Master File commit and update its latest Master File SHA pointer to the new commit produced by this entry. Then, if authorized and available, verify the ChatGPT Project Edit instructions and exactly three Sources in the Project UI. Resume MCP diagnosis only from the latest verified project record and preserve all security boundaries.
 - 
+
+
+## 39. 2026-12-21 — Continued read-only connection diagnosis and documentation preflight
+
+**User request:** The user asked to continue from the last verified checkpoint. This entry records only the additional checks performed in this continuation; it does not claim that OAuth or MCP is working.
+
+**GitHub source preflight — Verified:**
+- Checked the repository's recent commit history on `main`. The latest repository commit at this preflight was `6c605901504745b789d4d12cdac2566f98308f5c`, which updated the Continuity Addendum. The latest Master File commit remained `5efbc9d64376fd9abdd2d9038aa27b46940c785a`.
+- - Fetched all three canonical Sources from `main`. Current Master File blob SHA: `46efa1c5d90628b2a0a34e255333d68a57496ebf`; reported 1,202 physical lines by the connector. START_HERE blob SHA: `04d939d4d9fe89cb7bc8b58873f3a256106c9f62`. Addendum blob SHA: `5953f7ddf45873be46cecb2bc9eebe82871a92af`.
+  - - Compared the Master File connector content with the authenticated GitHub browser view at the same `main` revision. Both show the recovered Section 25 block before the original Master File title and the same chronological tail. The browser page separately reports 864 lines / 82.4 KB while the connector returns 1,202 physical lines; the reason for this count difference is not established. The content-placement issue is therefore confirmed, not a stale-branch mismatch. No historical content was reordered, deleted, or overwritten in this continuation.
+    - - The Addendum contains the newly added pre-write duplicate-check/source-of-truth rule at its true EOF. Its previously verified commit remains unchanged.
+     
+      - **ChatGPT app inspection  Verified visible UI:**
+     
+      - - Opened Settings > Plugins > `Gagan Learning Agent Test` (app ID `plugin_asdk_app_6b282d29b4f481919b71853c62fa0c68`).
+        - - Settings showed `Disconnect`, `Connected on Dec 21, 2026`, version 1.0.0, and an enabled `Refresh tools` control. No Refresh tools, Disconnect, Delete app, or edit control was clicked.
+          - - Opened the app's read-only View details page. It showed the app name, developer Gagan, category Other, version 1.0.0, and Website `Unavailable`. No browser setup URL or OAuth diagnostic reason was displayed.
+            - - Reopened the existing `Call Agent Status Tool` chat. ChatGPT displayed the historical reconnect card saying the Test app connection had expired and must be reconnected before the request can run. The Reconnect button was not clicked in this continuation because the prior recorded attempt already failed with the exact error `This app does not provide a browser setup URL right now`; no new evidence justified repeating that same action.
+              - - These observations confirm an inconsistent UI state (Settings Connected indicator versus chat execution reporting an expired connection). They do not prove an active OAuth token or authenticated MCP session. No agent_status tool call ran and no backend result was returned.
+               
+                - **Worker workspace inspection  Verified read-only:**
+               
+                - - Inspected `/workspace/gagan-learning-cloudflare` in the Box development workspace. The directory still has no Git metadata (`NO_GIT_METADATA`); therefore its current branch/commit and correspondence to the deployed Worker cannot be established from this workspace.
+                  - - `package.json` exposes only `dev`, `deploy`, and `typecheck`; no automated test script is defined.
+                    - - `src/index.ts` still contains the strict consent POST guard at line 270: missing Origin or an Origin not exactly matching the Worker URL returns HTTP 403 before form/cookie/password validation.
+                      - - No typecheck or test was run in this continuation. No source file, secret, D1/KV data, app registration, OAuth security control, deployment, VPS, Tailscale, Funnel, or network configuration was changed. No secret values were read or exposed.
+                       
+                        - **Diagnosis and status:**
+                       
+                        - - Master File placement defect: **Verified / existing** (Section 25 remains before the original title). The connector-vs-browser line-count difference remains unexplained; it is not evidence of different branch content.
+                          - - Test app Settings indicator: **Verified UI only**. Usable OAuth session: **Not verified**; the prior chat reports expired.
+                            - - ChatGPT browser setup URL: prior exact failure remains **Verified historical evidence**; no fresh authorization attempt was made.
+                              - - Worker Origin:null rejection path: **Verified in the Box source copy**, but source-to-deployment correspondence remains **Unverified** because the workspace has no Git metadata.
+                                - - Authenticated MCP initialize, notifications/initialized, tools/list, agent_status, memory save/search, and VPS bridge: **Pending / not verified**.
+                                 
+                                  - **Next action and security boundary:** Do not repeat the failed Reconnect or Refresh tools actions without new evidence. Do not remove Origin validation or deploy an Origin:null compatibility change without the user's explicit approval after reviewing the security trade-off and regression plan. Before any code change, obtain a trustworthy source/commit link for the Worker and add automated CSRF, cookie-binding, replay, password, redirect, and scope tests. Deployment requires separate explicit approval. Preserve the Master File's existing misplaced block and history until a separately reviewed, append-only-safe repair is planned.
+                                 
+                                - **Status:** This continuation's read-only checks are recorded. No OAuth/MCP end-to-end success is claimed.
+                                - 
