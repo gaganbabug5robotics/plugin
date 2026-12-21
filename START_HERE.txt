@@ -118,3 +118,7 @@ The latest Master File is now `GAGAN_LEARNING_AGENT_MASTER.md` commit `131d790db
 
 LATEST CHECKPOINT UPDATE — 2026-12-21
 The latest Master File entry is Section 38, committed as dc5e1699d4d88a89bf2609ca657afa531e986f99. It records the user's clarification that PROJECT_INSTRUCTIONS.md must contain only the ordered working procedure, while START_HERE.txt, GAGAN_LEARNING_AGENT_MASTER.md, and GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md are the three Project Sources. Read the latest main branch before relying on this pointer.
+
+
+SOURCE ATTACHMENT CLARIFICATION — 2026-12-21
+This supersedes earlier historical text in this file that suggested uploading all four documents as Sources. In the ChatGPT Project, paste PROJECT_INSTRUCTIONS.md into Edit instructions. Upload ONLY these three files under Sources/Project Files: START_HERE.txt, GAGAN_LEARNING_AGENT_MASTER.md, and GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md. PROJECT_INSTRUCTIONS.md is the procedure/instructions document, not a Source knowledge file. Keep checking GitHub main because Project uploads are snapshots.
