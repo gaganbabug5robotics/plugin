@@ -168,3 +168,22 @@ Current production Worker: gagan-learning-agent-mcp, active version 1b1fe500. Cl
 ChatGPT app Gagan Learning Agent Test: Settings still shows the MCP URL and Connected date, but Refresh tools returned “Couldn't update the app. Try again”, and the Call Agent Status Tool chat says the connection expired. No authenticated MCP initialize, tools/list, or agent_status execution is verified.
 
 Next exact action: obtain a trustworthy source export or Git repository identity for the active Worker. Then create and run isolated OAuth/CSRF regression tests. Do not weaken Origin, cookie, PKCE, redirect, scope, token, or replay protections without specific user approval. Do not deploy without separate explicit approval. Keep resolving the ChatGPT app reconnect failure and record each verified result in the Master File.
+
+
+LATEST VERIFIED DOCUMENTATION CHECKPOINT — 2026-12-21
+
+The latest verified GAGAN_LEARNING_AGENT_MASTER.md commit is cd1aceaaaa627c7c543c3f4640d992143f302991. It appends Sections 41–43, including the pre-action checkpoint, first playbook formatting failure, and independently verified correction. Read the Master File through true EOF before resuming; do not rely on older pointers above.
+
+Latest documentation commits:
+- PROJECT_INSTRUCTIONS.md: 144dbf0eee472d21e26f118c661a5ef683710780. Exact file length: 7,110 characters, below the 8,000-character cap and 7,700 target.
+- DETAILED_WORKFLOW_PLAYBOOK.md: ba33f1e28c401e4d15a44171f832e9642e79afa0. Exact raw read-back: 14,211 characters, 148 lines, all ten numbered section headings at column zero, ending with the Section 10 completion verification rule.
+- GAGAN_LEARNING_AGENT_MASTER.md: cd1aceaaaa627c7c543c3f4640d992143f302991. Sections 41–43 are present at the true EOF.
+- GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md: unchanged in this task; its existing permanent rules already cover source reconciliation, append-only history, visible UI verification, and commit/read-back.
+
+Project layout:
+- Paste the content of PROJECT_INSTRUCTIONS.md into the ChatGPT Project's Edit instructions field.
+- Keep ONLY START_HERE.txt, GAGAN_LEARNING_AGENT_MASTER.md, and GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md as Project Sources.
+- DETAILED_WORKFLOW_PLAYBOOK.md is a supplementary GitHub procedure reference, not a fourth Project Source. Read the relevant headings when the task requires them.
+- GitHub main is the durable source of truth. Project Source attachments are snapshots and do not auto-sync.
+
+Current next action: Refresh the three Project Sources from GitHub main if the Project UI is available, and replace the Project Edit instructions with the exact current PROJECT_INSTRUCTIONS.md content. Do not claim those UI updates until visibly completed and verified. Then resume the separate MCP/OAuth investigation from the latest Master Section 40 findings; do not weaken Origin or other OAuth protections without explicit approval.
