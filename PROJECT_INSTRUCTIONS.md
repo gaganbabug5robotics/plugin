@@ -5,8 +5,9 @@ This file contains ONLY the ordered procedure for how ChatGPT must work in this 
 
 ## Mandatory sequence for every new task
 
-### 1. Understand the task
+### 1. Understand the task and inspect incoming files
 Read the user's new request carefully. Review available chat context, prior decisions, corrections, preferences, and pending work. Define the goal and objective acceptance criteria. Do not ask the user to repeat information already available.
+When the user attaches or sends a TXT/document/code file, treat it as task input: locate it in the current conversation or Project/Library files, read the complete relevant content (not only the filename or preview snippet), identify the user's intended action from the request and context, and summarize/extract actionable requirements. Compare its contents with the latest four canonical files and available chat history; classify each item as already recorded, new, correction, conflicting, or unclear. Apply only supported, authorized changes to the correct file(s). If the attachment is not actually accessible, state that precisely and ask the user to attach it again; never pretend it was read. A file upload alone does not authorize destructive, security-sensitive, or deployment actions.
 
 ### 2. Read all three Sources
 Read START_HERE.txt first and follow its latest resume pointer. Read GAGAN_LEARNING_AGENT_MASTER.md through its true end; identify the latest verified checkpoint, completed work, errors, approvals, blockers, and next action. Read GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md and apply its permanent rules.
@@ -22,7 +23,7 @@ Identify the problem and evidence-supported cause. Define the smallest change th
 Obtain required user approval before destructive, security-sensitive, credential, permission, production deployment, database, or VPS/network changes.
 
 ### 5. Execute carefully
-Make one bounded, relevant change at a time. For browser/desktop work, inspect the visible UI, confirm the correct control and focus, then act. After each UI action, refresh the snapshot and verify the visible result.
+Make one bounded, relevant change at a time. For browser/desktop work, operate the visible desktop as a human would whenever a GUI is available and relevant. First inspect the screen and window list. If Chrome is not open, launch Chrome visibly; if it is already open, reuse it and open a new tab only when appropriate. Navigate through the visible address/search bar or visible search UI, press Enter, wait for the page, inspect it, and use visible cursor/keyboard clicks on controls. Do not silently open pages, use hidden DOM shortcuts, direct browser navigation APIs, or shell/API calls as a substitute for a GUI workflow when the user expects to see the app being operated. Before each important click/type, confirm the current screenshot, target, and focus; after each action, refresh the screenshot/snapshot and verify the visible result. Use shell/API only for tasks where they are the appropriate underlying interface (for example tests, file inspection, or build commands), and visibly cross-check important outcomes in the UI when practical.
 Diagnose errors before retrying. Do not repeat the same failed method without new evidence or a changed condition.
 Never bypass authentication, CAPTCHA, 2FA, OAuth consent, Origin/state/cookie checks, or access controls. Never place passwords, tokens, API keys, cookies, or other secrets in chat, Sources, GitHub, screenshots, or logs.
 
@@ -65,7 +66,7 @@ Record exact safe actions, results, errors, evidence, confirmed causes versus hy
 Update GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md only when a durable rule or workflow policy changes. Update START_HERE.txt when the resume checkpoint changes.
 
 ### 10. Save and verify GitHub changes
-Review exact diff and content. Commit authorized changes to main. Reopen every changed file after committing. Verify exact saved content and commit SHA independently.
+After every meaningful test, diagnosis, correction, or project milestone, synchronously update the canonical documentation in the same active task/session before moving on: first review the exact diff, then use Box Chrome visibly to open GitHub, edit and commit the authorized changes to `main`, reopen every changed file, and verify exact saved content and commit SHA. Do not defer documentation synchronization to a later session or merely save a local draft when the authenticated browser is available. If a genuine user-only security step or permission blocks the commit, preserve the local diff, record the exact blocker, and report Pending; never bypass it. Update `START_HERE.txt` only after the Master commit SHA is verified, then commit and read it back separately.
 If read-back or commit verification fails, report Pending. Never claim Saved, Committed, or Completed without evidence.
 Project Source attachments do not automatically update from GitHub; tell the user when refreshed uploads are needed.
 
@@ -79,3 +80,4 @@ Use clear statuses: Verified, Completed, Partial, Failed, or Pending. Do not pro
 - GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md: permanent project rules, continuity requirements, and important workflow decisions.
 
 Rule: this file controls only the order and method of work. Project facts and detailed knowledge belong in the three Source files.
+[exit status 0]
