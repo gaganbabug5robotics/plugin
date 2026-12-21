@@ -1349,3 +1349,14 @@ The final lines contain the completion-report verification rule. This corrects t
 **Safety/scope:** This is documentation-only. No OAuth/Origin/CSRF control, credential, Worker, app registration, deployment, database, VPS, Tailscale, Funnel, or network setting is authorized to change. MCP/OAuth investigation remains separate and must retain all existing security protections; production deployment requires separate approval.
 
 **Status before action:** Repository and current documentation state verified. No documentation change from this checkpoint has yet been committed. The next action is to commit this Master checkpoint and independently verify the exact commit and EOF content.
+
+
+## 46. 2026-12-21 — Master pre-action checkpoint commit independently verified
+
+**Action result — Verified:** Section 45 was committed to `main` through the visible authenticated GitHub editor. Commit: `150223caa0f0b8d471e42a09fb8f439fc77763e8` (`Add Master pre-action checkpoint for browser workflow update`). The repository's recent commit search independently returned this SHA as the latest commit. A fresh fetch of `GAGAN_LEARNING_AGENT_MASTER.md` returned blob SHA `5f940a82fb825be906ca1cd41f5b38f22a01fdc3`; the raw file is 168,765 characters and ends with the complete Section 45, including its planned scope and safety boundaries. This verifies the pre-action checkpoint was saved and read back.
+
+**Next bounded action:** Update `DETAILED_WORKFLOW_PLAYBOOK.md` Section 5 to require: (1) start from a suitable base/search page; (2) search visibly for the exact site/task or repository; (3) inspect results and click the matching result rather than assuming a generic homepage result is the target; (4) verify signed-in account, owner/repository breadcrumb, branch, and page title; (5) use Chrome's visible Back, Forward, and Reload toolbar controls with mouse when appropriate, with keyboard shortcuts as a supplement; (6) take a fresh screenshot/state after each important action and re-identify controls; and (7) stop at login, 2FA, CAPTCHA, or permission boundaries without bypassing them. Then update the concise Project Instructions step 5 and count its complete characters before commit. Any Addendum change must be a distinct permanent clarification, not a duplicate of existing Section 10.
+
+**Unchanged / not yet done:** No Playbook, Project Instructions, Addendum, or START_HERE content has been changed in this next step. Project Source snapshots and Project Edit instructions remain unrefreshed. MCP/OAuth has not been resumed. No runtime/security/production/VPS changes or tests were performed.
+
+**Status:** Master pre-action checkpoint **Verified**. Documentation workflow edits and Project UI refresh are **Pending**; MCP/OAuth remains **Pending** at its recorded source-provenance and authenticated-session blockers.
