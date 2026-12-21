@@ -281,3 +281,14 @@ The active Worker bundle was recovered locally in Box at /workspace/cloudflare-w
 Next: recover index.js.map/original source read-only, establish maintainable source and negative regression tests, then request explicit approval for any security-sensitive compatibility change and separate production deployment. Do not retry the declined ChatGPT tool path until the user completes supported Reconnect/login/approval. The app called Vps is the same app previously named Gagan Learning Agent Test.
 
 No Worker code/security control, secret, D1/KV data, app registration, production deployment, VPS, or network setting has been changed. Authenticated MCP, memory operations, and VPS bridge remain unverified. Project Source snapshots and Edit instructions remain pending because the intended Project is not visible in the current Box Chrome account.
+
+
+LATEST VERIFIED RESUME POINTER — 2026-12-21 20:45 IST
+
+Latest verified GAGAN_LEARNING_AGENT_MASTER.md commit: 4cd656d853b98aeba261d9a545c5cd80dc95bcd8. Section 56 records the live Cloudflare POST /authorize failure: HTTP 403 with Origin: null, Sec-Fetch-Site: same-origin, Sec-Fetch-Mode: navigate, Sec-Fetch-Dest: document. The request included a Cookie header, but its value was redacted; the HMAC cookie match is not yet proven.
+
+Current Production Worker: gagan-learning-agent-mcp, active/latest version 3882e31b. Cloudflare Settings confirms encrypted secrets named CONSENT_SECRET and MCP_LOGIN_PASSWORD; values were not read or changed. Health and OAuth metadata GET checks return 200; unauthenticated /mcp returns expected 401. These do not prove OAuth/MCP is connected.
+
+Original maintainable Worker source and source map remain unavailable; public index.js.map returns 404. The local 1.56 MB bundle is a diagnostic artifact from older version 1b1fe500 and is not proven byte-identical to current active version 3882e31b. Proposed fix direction: preserve exact non-null Origin checks and consider Origin:null only with strict same-origin navigation Fetch Metadata plus a valid per-handle HMAC cookie; keep all other cookie, password, one-time handle, redirect, scope, and replay checks fail-closed. This is not implemented or tested.
+
+No production code, secrets, OAuth/CSRF controls, D1/KV, permissions, deployment, VPS, Tailscale, Funnel, or network settings were changed. No authenticated MCP call or OAuth reconnect was run. Do not deploy or weaken a security check without explicit approval after source recovery and regression tests. Next: recover trusted maintainable source, implement positive and negative regression tests, review the precise patch, and obtain separate production deployment approval.
