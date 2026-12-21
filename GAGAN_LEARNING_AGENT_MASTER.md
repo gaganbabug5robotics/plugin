@@ -841,3 +841,24 @@ Operating improvements learned from this session:
            
          6. Current status: GitHub private repository and Master File access are VERIFIED through authenticated Chrome dashboard navigation. The current documentation edit is not yet committed. New password rotation/deployment remains PENDING user confirmation. OAuth end-to-end and VPS bridge functionality remain unverified.
       5. Next actions: Finish and review this append-only entry; commit it to main; reopen the Master File and verify the exact entry and SHA. Then synchronize any genuinely new persistent workflow rule into START_HERE.txt and the Continuity Addendum, each with its own commit/read-back verification. Resume OAuth testing only from the last verified checkpoint and do not ask for or expose the password.
+
+
+## 23. 2026-12-21 — Browser refresh recovery and fresh OAuth rejection
+
+User instruction: If the ChatGPT settings page shows a Cloudflare/browser “Just a moment…” verification interstitial, refresh Chrome and continue from the current browser session where possible. Use this recovery rule together with the existing retry, repository-first, and security policies; do not bypass CAPTCHA, browser integrity checks, OAuth state/Origin/cookie validation, or any other security control.
+
+Pre-action state: The previous OAuth consent submission using the chat-exposed test string was rejected by the Worker with the visible message “Request rejected — सुरक्षा जाँच विफल हुई। ChatGPT से नया connection शुरू करें।” The subsequent navigation to ChatGPT plugin settings displayed “Just a moment…”. OAuth callback, token exchange, authenticated MCP initialize, tools/list, and agent_status were not verified.
+
+Action performed: Inspected the current Chrome page, then sent Ctrl+R to the focused Chrome window. A fresh browser snapshot showed the ChatGPT Plugins settings page loaded successfully, with the installed “Gagan Learning Agent vps” entry and “Plugin Creator” visible. This confirms refresh recovered the settings page; it does not confirm OAuth login.
+
+Repository access: GitHub connector fetch_file returned API 404 for the private repository. Authenticated GitHub browser access worked; latest visible main-branch commit before this append was a2d3e498c4aa7106f61fcfd03013d1a6b5d12732 for the continuity addendum and 47a268b12b211b262e9dd13fa5489fced08042be for this Master File.
+
+Security note: The user posted the test string “gagan” in chat and asked that it be used. It was used only for the immediate login test, and the Worker rejected the request. Treat that value as exposed; do not store or reuse it. Recommend rotating MCP_LOGIN_PASSWORD privately in Cloudflare if it is/was the active secret. Never place the replacement in chat or GitHub. Do not retry the exposed value or attempt to bypass the Worker security check.
+
+Current state: Chrome refresh recovery = Verified. Worker consent submission = Failed (security check rejected). ChatGPT app remains installed. Fresh OAuth flow after the rejection = Pending. Callback/token exchange/MCP protocol/tools = Pending. VPS bridge = Pending and independent.
+
+Next exact action: From the recovered Plugins settings page, open the installed Gagan Learning Agent app details and initiate a new Connect action, ensuring a fresh authorization URL/state is generated. If the browser again displays Just a moment, refresh Chrome once and inspect the result. If the verification challenge persists or requires user-only verification, stop at that exact point and ask the user to complete it; do not automate or bypass it. User must privately enter a rotated password on the Worker consent page if needed. After consent, verify the callback, token exchange, authenticated MCP initialize, notifications/initialized, tools/list, and agent_status in order.
+
+What was deliberately left unchanged: No app deletion, Worker source/configuration, Cloudflare secrets, OAuth security checks, ENABLE_LOCKOUT, D1/KV, VPS service, Funnel, or network settings were changed by this recovery step.
+
+Evidence: Box Chrome Ctrl+R action result and subsequent browser snapshot of https://chatgpt.com/settings/plugins-settings; Worker rejection text observed in the preceding login attempt. GitHub commit/save verification is still required after this append.
