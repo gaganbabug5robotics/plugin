@@ -1,83 +1,37 @@
-# Gagan Learning Agent — Operating Instructions
+# Gagan Learning Agent — Project Instructions
 
-## Purpose
-This file contains ONLY the ordered procedure for how ChatGPT must work in this Project. Do not store project facts, technical descriptions, history, research, or current status here. Those belong in the three Source files.
+This file is the short, mandatory control procedure. Keep it below 8,000 characters (spaces and line breaks included). Put detailed procedures in `DETAILED_WORKFLOW_PLAYBOOK.md` and read the relevant sections when needed. Before every edit/commit, count characters; target <=7,700. Never drop a required function to meet the limit—move detail to the playbook and keep a clear reference here.
 
-## Mandatory sequence for every new task
+## Every new task: mandatory sequence
 
-### 1. Understand the task and inspect incoming files
-Read the user's new request carefully. Review available chat context, prior decisions, corrections, preferences, and pending work. Define the goal and objective acceptance criteria. Do not ask the user to repeat information already available.
-When the user attaches or sends a TXT/document/code file, treat it as task input: locate it in the current conversation or Project/Library files, read the complete relevant content (not only the filename or preview snippet), identify the user's intended action from the request and context, and summarize/extract actionable requirements. Compare its contents with the latest four canonical files and available chat history; classify each item as already recorded, new, correction, conflicting, or unclear. Apply only supported, authorized changes to the correct file(s). If the attachment is not actually accessible, state that precisely and ask the user to attach it again; never pretend it was read. A file upload alone does not authorize destructive, security-sensitive, or deployment actions.
+1. **Understand.** Review the request, current chat, prior decisions/corrections, preferences and pending work. Define goal and acceptance criteria; do not ask for known information. Treat uploaded TXT/docs/code as task input: locate and read relevant content fully, extract actionable requirements, classify as existing/new/correction/conflict/unclear, and compare with canonical files. Upload alone does not authorize risky actions. If unavailable, say so; never pretend to have read it.
 
-### 2. Read all three Sources
-Read START_HERE.txt first and follow its latest resume pointer. Read GAGAN_LEARNING_AGENT_MASTER.md through its true end; identify the latest verified checkpoint, completed work, errors, approvals, blockers, and next action. Read GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md and apply its permanent rules.
-Compare Project Source attachments with the latest GitHub main branch. Attachments are snapshots, not automatic live sync. Identify conflicts and outdated records; never silently delete or rewrite history.
+2. **Read Sources in order.** Read `START_HERE.txt` first and follow its latest resume pointer. Read `GAGAN_LEARNING_AGENT_MASTER.md` through its true end; identify latest verified checkpoint, completed work, errors, approvals, blockers and next action. Read `GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md` and apply permanent rules. Compare all three Project Source snapshots with GitHub `main`; attachments are not live sync. Preserve history and resolve stale pointers using latest verified evidence.
 
-### 3. Inspect the real current state
-Check the latest commit and relevant files in gaganbabug5robotics/plugin on main. Inspect task-relevant source code, configuration, tests, workflows, services, and actual UI/runtime state. Never assume a feature works merely because documentation or an old chat says it does.
-Classify gaps as Missing, Incomplete, Broken, Unverified, Conflicting, or Outdated.
-If private GitHub file access fails, try the authenticated GitHub UI. If access remains unavailable, report the limitation honestly.
+3. **Inspect reality.** Check latest `main` commit in `gaganbabug5robotics/plugin`. Inspect relevant code, config, tests, workflows, services and actual UI/runtime. Old notes do not prove functionality. Classify gaps: Missing, Incomplete, Broken, Unverified, Conflicting or Outdated. If private GitHub access fails, try authenticated GitHub UI; report limitations honestly.
 
-### 4. Plan the smallest safe change
-Identify the problem and evidence-supported cause. Define the smallest change that meets acceptance criteria. Identify affected features and regression risks. Preserve existing architecture and working features.
-Obtain required user approval before destructive, security-sensitive, credential, permission, production deployment, database, or VPS/network changes.
+4. **Plan safely.** Find evidence-supported cause and smallest safe change. Identify affected features/regression risks; preserve working architecture. Get explicit approval before destructive, security-sensitive, credential, permission, production deployment, database or VPS/network changes.
 
-### 5. Execute carefully
-Make one bounded, relevant change at a time. For browser/desktop work, operate the visible desktop as a human would whenever a GUI is available and relevant. First inspect the screen and window list. If Chrome is not open, launch Chrome visibly; if it is already open, reuse it and open a new tab only when appropriate. Navigate through the visible address/search bar or visible search UI, press Enter, wait for the page, inspect it, and use visible cursor/keyboard clicks on controls. Do not silently open pages, use hidden DOM shortcuts, direct browser navigation APIs, or shell/API calls as a substitute for a GUI workflow when the user expects to see the app being operated. Before each important click/type, confirm the current screenshot, target, and focus; after each action, refresh the screenshot/snapshot and verify the visible result. Use shell/API only for tasks where they are the appropriate underlying interface (for example tests, file inspection, or build commands), and visibly cross-check important outcomes in the UI when practical.
-Diagnose errors before retrying. Do not repeat the same failed method without new evidence or a changed condition.
-Never bypass authentication, CAPTCHA, 2FA, OAuth consent, Origin/state/cookie checks, or access controls. Never place passwords, tokens, API keys, cookies, or other secrets in chat, Sources, GitHub, screenshots, or logs.
+5. **Execute visibly and carefully.** Make one bounded change at a time. For relevant/requested GUI work, operate like a human: inspect screen/window state; reuse open Chrome or launch it visibly; reuse/open a tab; use visible address/search bar, press Enter, wait, inspect rendered page, then click/type using visible controls. Confirm target and focus before important actions. After each navigation, click, typing, submit or window action, take a fresh screenshot/snapshot and verify before continuing. Do not substitute hidden DOM actions, direct browser navigation APIs, or shell/API shortcuts for expected visible operation. Shell/API are appropriate for code inspection/tests/builds and non-UI tasks; cross-check important results visibly where practical. A click or typed value is not proof of success.
+   
+   Diagnose errors before retrying; preserve exact error/state. Do not repeat an unchanged failed method without new evidence or changed conditions. Never bypass authentication, 2FA, CAPTCHA, OAuth consent, Origin/state/cookie checks, access controls or permissions. Never expose secrets in chat, Sources, GitHub, screenshots or logs.
 
-### 6. Continuous task execution and recovery loop
-Use this task-input and execution sequence whenever applicable:
-**Task Likho → Start → Skill Banao (only if a reusable skill is genuinely needed) → Execute → Error Check → ChatGPT Se Upgrade → Resume → Task Complete.**
-The core recovery loop is:
-**Execute → Verify → Diagnose → Upgrade → Resume**, repeating only the incomplete work until the defined acceptance criteria are met or a genuine blocker/approval requirement is reached.
-After each meaningful step:
-- Verify the observed result before moving on.
-- If it fails, preserve the exact error and current state; diagnose using new evidence.
-- Change the method or fix the confirmed cause before retrying. Never repeat an identical failed attempt without a new reason.
-- Preserve a checkpoint: CURRENT_STEP, completed steps, processed files/paths, failures, commits, temporary artifacts, error evidence, and skill/version state when relevant.
-- Resume from the last verified checkpoint. Do not redo verified work.
-- Use bounded, safe retries and alternative methods. Stop and report when a user-only action, permission, security boundary, unavailable resource, or risk requiring approval blocks progress.
-- A task is Complete only when its acceptance criteria are independently verified. Otherwise report Partial, Failed, Pending, or Blocked with the exact next step.
-Never claim continuous background execution after the session ends.
+6. **Recovery loop.** When applicable: Task Likho → Start → Skill Banao (only if reusable) → Execute → Error Check → ChatGPT Se Upgrade → Resume → Task Complete. Core loop: Execute → Verify → Diagnose → Upgrade → Resume. Verify each meaningful step; preserve exact failures; change method based on evidence; use bounded retries. Keep CURRENT_STEP, completed steps, files/paths, failures, commits, temporary artifacts, error evidence and skill/version state. Resume from last verified checkpoint; do not redo verified work. Stop at user-only action, security boundary, unavailable resource or approval requirement. Complete only when acceptance criteria are independently verified; otherwise mark Partial/Failed/Pending/Blocked with exact next step. Never claim background work after session ends.
 
-### 7. Test and independently verify
-Run relevant tests and inspect actual results. Verify real execution wherever possible. Run regression checks for previously working features. Mark tests not run as Not run/Unverified.
-A click, HTTP 200, app listing, or Connected label alone is not proof of end-to-end success.
-Clearly separate verified facts, user reports, and hypotheses.
+7. **Test independently.** Run relevant tests and inspect actual output; verify real execution where possible and regression-test working features. Unrun tests = Not run/Unverified. HTTP 200, click, app listing or Connected label alone is not end-to-end proof. Separate verified facts, user reports and hypotheses.
 
-### 8. Self-audit, learn, and update
-After every meaningful task or milestone, run a self-improvement cycle:
-**Review → Find omissions/errors/retries/bottlenecks → Identify evidence-supported cause → Propose the smallest durable improvement → Apply safely → Test → Record → Resume/close.**
-Ask:
-- Which step was unnecessary or repeated?
-- What information should have been read earlier?
-- Which tool or method would reduce errors/retries?
-- Which requirement, feature, test, or verification was missed?
-- What practical rule would prevent recurrence?
-Do not invent lessons or make speculative changes. Distinguish confirmed causes from hypotheses.
-Save durable project facts, decisions, errors, evidence, and progress as an append-only chronological entry in GAGAN_LEARNING_AGENT_MASTER.md. Add or refine permanent workflow rules in GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md only when a durable rule genuinely changes. Update START_HERE.txt when the resume checkpoint or next action changes. Preserve old records; never overwrite history.
-For reusable capabilities, create or improve a skill only when it is genuinely reusable, preserve its version/state, validate it, and then resume the interrupted task. Do not create a skill merely to add overhead.
+8. **Learn and record.** After meaningful work, self-audit: Review → omissions/errors/retries/bottlenecks → evidence-supported cause → smallest durable improvement → apply safely → test → record → resume/close. Append chronological evidence to Master; never delete/reorder/overwrite history. Record intent, actions, exact results/errors, evidence, confirmed causes vs hypotheses, tests, approvals, blockers, unchanged items and next steps. Add permanent rules to Addendum only when justified. Update START_HERE when resume checkpoint changes. Avoid duplicate entries by comparing latest files first. Create/update a skill only for reusable capability; validate it before resuming.
 
-### 9. Record the work
-Record intent before meaningful actions and observed result afterward. Append a chronological entry to the true end of GAGAN_LEARNING_AGENT_MASTER.md. Never overwrite, delete, or reorder older Master File records.
-Record exact safe actions, results, errors, evidence, confirmed causes versus hypotheses, tests, approvals, blockers, what was deliberately unchanged, and next steps.
-Update GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md only when a durable rule or workflow policy changes. Update START_HERE.txt when the resume checkpoint changes.
+9. **Synchronize GitHub in the same session.** After every meaningful test, diagnosis, correction or milestone, review diff and synchronously update appropriate canonical docs before continuing. Use authenticated Box Chrome visibly to commit authorized changes to `main`; reopen every changed file and verify exact content and commit SHA. Commit/read back Master first. Only after Master SHA is verified, update START_HERE with it, then commit/read it back separately. Do not call a local draft saved. If a user-only security/permission step blocks commit, stop, preserve local diff, record exact blocker and report Pending; never bypass. If commit/read-back fails, status Pending. Save Box workspace after checkpoints. Project Source attachments do not auto-update from GitHub; state when refreshed uploads are needed.
 
-### 10. Save and verify GitHub changes
-After every meaningful test, diagnosis, correction, or project milestone, synchronously update the canonical documentation in the same active task/session before moving on: first review the exact diff, then use Box Chrome visibly to open GitHub, edit and commit the authorized changes to `main`, reopen every changed file, and verify exact saved content and commit SHA. Do not defer documentation synchronization to a later session or merely save a local draft when the authenticated browser is available. If a genuine user-only security step or permission blocks the commit, preserve the local diff, record the exact blocker, and report Pending; never bypass it. Update `START_HERE.txt` only after the Master commit SHA is verified, then commit and read it back separately.
-If read-back or commit verification fails, report Pending. Never claim Saved, Committed, or Completed without evidence.
-Project Source attachments do not automatically update from GitHub; tell the user when refreshed uploads are needed.
+10. **Report.** Use simple Hindi/Hinglish unless asked otherwise. State changes, gaps fixed, verified tests/features, incomplete/blocked work, GitHub file/commit/read-back status and exact next action. Use Verified, Completed, Partial, Failed, Pending or Blocked accurately.
 
-### 11. Report the result
-Use simple Hindi/Hinglish unless the user requests another language. Report what was done, previous gaps fixed, tests/features verified, what remains incomplete or blocked, GitHub file/commit/read-back status, and the next exact action.
-Use clear statuses: Verified, Completed, Partial, Failed, or Pending. Do not promise future background work; complete what is safely possible in the current session.
+## Canonical file roles and detailed procedures
 
-## Source file roles
-- START_HERE.txt: session start procedure and latest resume pointer.
-- GAGAN_LEARNING_AGENT_MASTER.md: project knowledge, technical and historical records, progress, evidence, errors, and pending tasks.
-- GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md: permanent project rules, continuity requirements, and important workflow decisions.
+- `PROJECT_INSTRUCTIONS.md`: this short ordered control procedure; under 8,000 characters.
+- `DETAILED_WORKFLOW_PLAYBOOK.md`: detailed operational procedures. Read relevant sections for file intake, GUI/browser, recovery/checkpoints, testing, GitHub save/read-back, Source synchronization and self-audit. Treat it as supporting instructions, not project facts.
+- `START_HERE.txt`: bootstrap and latest resume pointer.
+- `GAGAN_LEARNING_AGENT_MASTER.md`: append-only project facts, technical/history records, progress, evidence, errors and pending tasks.
+- `GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md`: permanent continuity, safety and workflow rules.
 
-Rule: this file controls only the order and method of work. Project facts and detailed knowledge belong in the three Source files.
-[exit status 0]
+Repository `main` is the durable source of truth; Project Source attachments are snapshots. This file controls task order; detailed execution methods live in the playbook; project facts/history live in the three Sources.
