@@ -62,3 +62,11 @@ Never store passwords, API keys, OAuth codes, tokens, cookies, or secret values 
 Separate endpoint health from authentication proof: HTTP 200 health/metadata and HTTP 401 for unauthenticated /mcp do not prove OAuth works. Verify the full chain: fresh Connect, private login, consent, callback, token exchange, authenticated MCP initialize/tools/list, safe tool call, persistent memory save/search, and separate VPS bridge test.
 
 After each GitHub edit, review the visible content, commit to main, reopen the committed file, and verify the exact appended text and commit SHA before reporting it saved. Use the authenticated GitHub dashboard route if direct navigation fails.
+
+CURRENT RESUME CHECKPOINT — 2026-12-21
+
+Latest verified Master File commit: e8c9a64d17028a81634ab51ed61c76893aebd8b8 (Update troubleshooting documentation for ChatGPT app). The new ChatGPT app troubleshooting record is present in this commit, but its placement is currently before the original Master File title rather than at the chronological end. Preserve the content and Git history; correct its placement in a follow-up append-only-safe structure repair and verify the result. Do not use a stale local copy.
+
+Current ChatGPT app blocker: Existing app “Gagan Learning Agent vps” is visible in Settings and the plugin picker. Settings detail showed Connect disabled. “Try in chat” opened a chat, but ChatGPT reported agent_status was not found in the available connected tools list; no server result or MCP call occurred. Exact reason Connect is disabled remains unknown. App listing visibility is not proof of connection. Do not click Remove/Delete or recreate the app without evidence and approval.
+
+Next action: Inspect the app's supported View details/connection diagnostics read-only and refresh Settings once to see whether Connect remains disabled. Do not repeat agent_status until the tool is actually listed. When a fresh Connect action is available, continue OAuth verification in order: consent → callback → token exchange → authenticated MCP initialize → notifications/initialized → tools/list → agent_status. Keep credentials out of chat/GitHub; never reuse the exposed test string; do not bypass security checks. After MCP works, test harmless memory save/search and then VPS bridge separately.
