@@ -1423,3 +1423,18 @@ The final lines contain the completion-report verification rule. This corrects t
 **Next action:** Commit this Master clarification and independently verify its new commit SHA and true-EOF content. Then update START_HERE separately with that verified Master SHA and current pending tasks; read back START_HERE before any Project UI refresh.
 
 **Pending:** Project Source attachments/Edit instructions remain unrefreshed. MCP/OAuth has not resumed. No runtime, security-control, production, credential, database, VPS, Tailscale, Funnel, or network change was made.
+
+
+## 52. 2026-12-21 — Project UI refresh blocked by missing Project in signed-in ChatGPT account
+
+**Repository navigation correction — Verified:** A visible Google search for `site:github.com/gaganbabug5robotics/plugin` returned no matching indexed document. The signed-in GitHub Dashboard's visible Top repositories list then showed the exact `gaganbabug5robotics/plugin` entry. Clicking it opened the exact repository; the page breadcrumb showed `gaganbabug5robotics / plugin` and branch `main`. This confirms the correct repository without relying on the unrelated generic GitHub result from the earlier attempt.
+
+**ChatGPT Project UI inspection — Verified:** In the same Box Chrome session, the existing `chatgpt.com` tab initially showed a Cloudflare `Verify you are human` checkbox. No checkbox challenge was clicked or bypassed. One normal click on Chrome's visible Reload toolbar button cleared the interstitial and loaded ChatGPT. The visible home page greeted `Gagan`; the account menu area showed `Gagan` / `Free`; the sidebar's Projects section explicitly displayed `No projects`. Recent chats included `Call Agent Status Tool`, `Agent status result`, and `Check server status`, but no Gagan Learning Agent Project or any Project was listed.
+
+**Outcome / limitation:** No Project Source was replaced and no Project Edit instructions field was changed. Do not create a new Project or edit another account's Project without the user confirming the intended account/project. The current Box Chrome ChatGPT account may not be the account/workspace containing the user's Project; that is a possibility, not a confirmed cause. This is a user-visible account/project-selection blocker, not an OAuth test result.
+
+**Latest resume pointer state:** START_HERE was separately committed as `83cdb7cc0f3d3805e646a9d44bce7e0ef086917e` and read back; its appended clarification says `Sections 45 through 51` and points to Master commit `79eb501e077c1f1ad8987e1ed7d998162e04e48d`. This Master Section 52 must be committed/read back, then START_HERE must be updated separately to the new Master SHA.
+
+**Next user action required:** Open the intended Gagan Learning Agent Project in the ChatGPT account shown in Box Chrome, or switch Box Chrome to the account/workspace that contains it. Once the correct Project is visibly open, refresh only the three Source files and paste the exact current `PROJECT_INSTRUCTIONS.md` into Edit instructions. Do not ask for passwords or bypass security checks.
+
+**Unchanged / Pending:** Project Source snapshots and Project Edit instructions remain unrefreshed. MCP/OAuth remains untested in this continuation and retains its prior source-provenance/authenticated-session blockers. No Worker source, OAuth/Origin/CSRF control, credential, permission, deployment, VPS, Tailscale, Funnel, or network setting changed; no runtime tests were run.
