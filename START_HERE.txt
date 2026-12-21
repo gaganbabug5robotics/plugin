@@ -201,3 +201,23 @@ For the next session:
 3. Load relevant sections from DETAILED_WORKFLOW_PLAYBOOK.md when needed; it is supplementary, not a fourth Project Source.
 4. Refresh the three Project Source snapshots and paste the current PROJECT_INSTRUCTIONS.md into Project Edit instructions if they have not yet been refreshed in the Project UI.
 5. Resume the separate MCP/OAuth investigation from Master Section 40 evidence. Keep Origin validation and other OAuth protections unchanged without explicit approval.
+
+
+LATEST VERIFIED RESUME POINTER — 2026-12-21 (supersedes all older Master SHA pointers above)
+
+Latest verified GAGAN_LEARNING_AGENT_MASTER.md commit: 79eb501e077c1f1ad8987e1ed7d998162e04e48d. This commit appends Section 51 at the true EOF and records the verified documentation updates, pending Project UI refresh, and the exact next action. Start by checking GitHub main and reading the complete Master through its true EOF; do not rely on older pointers above.
+
+Latest verified documentation commits on main:
+- PROJECT_INSTRUCTIONS.md: 7184761efdc780b2e942c5caee084414de65dcf8. Exact length 7,624 characters (7,664 bytes), within the 7,700 target and below the 8,000 hard limit. Step 5 requires exact visible search/result click, account/repository/branch verification, visible Chrome toolbar navigation, fresh screenshots, and security-boundary compliance.
+- DETAILED_WORKFLOW_PLAYBOOK.md: 45b62a0e2084a090e2a83ecbc5d0bca046375ad9. Section 5 has the full visible browser/search/toolbar procedure; read it for detailed GUI work.
+- GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md: 5e112c9366d92191011a7e1abc08b5af01df756f. New Section 13 permanently clarifies exact search-result matching/clicking and visible Back/Forward/Reload toolbar verification, supplementing Section 10.
+- GAGAN_LEARNING_AGENT_MASTER.md: 79eb501e077c1f1ad8987e1ed7d998162e04e48d. Sections 4551 record the browser-workflow correction, documentation changes, evidence, commits, and pending work.
+
+NEXT EXACT TASKS:
+1. Refresh ONLY these three ChatGPT Project Sources from their latest GitHub main contents: START_HERE.txt, GAGAN_LEARNING_AGENT_MASTER.md, and GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md. Project Source attachments are snapshots and do not auto-sync. Do not add PROJECT_INSTRUCTIONS.md or DETAILED_WORKFLOW_PLAYBOOK.md as a fourth Source.
+2. Paste the exact current PROJECT_INSTRUCTIONS.md content (7,624 characters) into the ChatGPT Project Edit instructions field. Do not claim a UI update unless visibly completed and verified.
+3. Then resume the separate MCP/OAuth investigation from the latest Master Section 40 evidence and the later resume notes. Current known status remains unverified end-to-end: ChatGPT app settings showed Connected previously, but the existing chat reported expired connection; Refresh tools previously failed; authenticated MCP initialize, tools/list, tools/call, and agent_status are not verified. The production Worker source/commit identity remains unverified because the Box source copy lacked Git metadata and Cloudflare showed Dashboard deployment source.
+4. Do not change Worker source, Origin/CSRF/OAuth security checks, credentials, tokens, permissions, lockout settings, production deployment, VPS, Tailscale, Funnel, or network settings without the required explicit approval. Keep secrets out of chat and GitHub. Stop at login, 2FA, CAPTCHA, OAuth consent, or user-only permission steps.
+5. Continue the project recovery loop: bounded action, independent verification, exact chronological Master record, commit, and read-back before the next meaningful action.
+
+Project UI refresh and MCP/OAuth continuation are still PENDING. No Project Source or Edit instructions UI update has been verified in this session.
