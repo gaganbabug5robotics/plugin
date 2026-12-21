@@ -1386,3 +1386,16 @@ The final lines contain the completion-report verification rule. This corrects t
 **Unchanged / Pending:** Addendum and START_HERE are unchanged. Project Source snapshots and Project Edit instructions have not yet been refreshed. MCP/OAuth remains untested in this continuation. No runtime/security/production/VPS/network change was performed; no runtime test applies to this Markdown-only edit.
 
 **Status:** Project Instructions update **Completed / Verified** at 7,624 characters. Addendum clarification, Master/START_HERE synchronization, Project UI refresh, and MCP/OAuth continuation remain **Pending**.
+
+
+## 49. 2026-12-21 — Continuity Addendum permanent browser rule committed and verified
+
+**Action completed — Verified:** Appended new Section 13 to `GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md` using the visible GitHub Upload files workflow, preserving all prior history and existing sections. Commit: `5e112c9366d92191011a7e1abc08b5af01df756f` (`Clarify permanent visible browser search and toolbar rules`).
+
+**Independent read-back — Verified:** Fresh fetch from `main` returned Addendum blob SHA `0a8ff40dfcadf4fdccbeaf29f3c8e40e291b2895`, 17,945 characters, 161 lines. The true EOF contains complete Section 13, requiring exact visible search-result matching/clicking, verification of page/account/repository/branch, visible Chrome Back/Forward/Reload toolbar actions when relevant, fresh state verification, and strict non-bypass of login/2FA/CAPTCHA/OAuth/permission controls. Existing Section 10 and Sections 1112 remain preserved.
+
+**Next bounded action:** Append this verified Addendum result and the preceding Project Instructions result to the Master File, commit Master to `main`, and independently verify its true EOF and SHA. Only after the Master SHA is verified, update `START_HERE.txt` in a separate commit with the new Master SHA and read it back. Then refresh the three Project Source snapshots and paste the exact current Project Instructions into the Project Edit instructions UI if accessible.
+
+**Unchanged / Pending:** START_HERE has not yet been updated. Project Source attachments and Project Edit instructions remain unrefreshed; current Files search did not expose attached Project Source files. MCP/OAuth remains at the prior source-provenance/authenticated-session blocker and has not been tested in this continuation. No runtime/security/production/VPS/network change or runtime test occurred.
+
+**Status:** Addendum Section 13 **Completed / Verified**. Master/START_HERE synchronization and Project UI refresh **Pending**. MCP/OAuth **Pending**.
