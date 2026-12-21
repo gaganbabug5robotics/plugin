@@ -1132,3 +1132,19 @@ Current status: Public Worker endpoints healthy (Verified); GET /authorize retur
   - **Process correction:** An initial browser interaction targeted the wrong input and GitHub showed a leading/trailing whitespace directory validation error. No commit was made from that state. The page was reopened cleanly, correct filename/root location were confirmed in Preview, and the file was committed from the verified editor. Future browser work: refresh the UI snapshot after each state transition and use the exact current editor/commit controls rather than stale references.
 - **Not done / boundaries:** ChatGPT Project Edit instructions and Project Files were not modified by this GitHub browser session. User must paste Section 0 from `PROJECT_INSTRUCTIONS.md` into this Project's Edit instructions field and attach the four canonical files under Project Files. No source code, OAuth configuration, credentials, Cloudflare deployment, D1/KV, VPS, Tailscale, or network settings were changed. OAuth end-to-end and VPS MCP remain at their prior unverified/blocked state; this documentation task does not resolve them.
 **Next exact action:** User pastes Section 0 into Project Edit instructions and uploads `PROJECT_INSTRUCTIONS.md`, `START_HERE.txt`, `GAGAN_LEARNING_AGENT_MASTER.md`, and `GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md` into this Project's Files. At next task, compare the uploaded snapshots against latest GitHub `main` before proceeding.
+
+
+## 37. 2026-12-21 — Verified commits for the four-file Project instructions system
+
+This follow-up records the separate GitHub commits for all documentation updates in this task, without editing or replacing earlier history.
+
+- `PROJECT_INSTRUCTIONS.md`: created with paste-ready Section 0 and detailed project workflow; commit `1009426b9fa28e491f6cbf55d590d109ddd6de3a`.
+- - `GAGAN_LEARNING_AGENT_MASTER.md`: Section 36 appended with preflight evidence, change summary, process correction, boundaries, and next action; commit `afd27a3bcd8ca8635357eff1eb30d1af569eb32d`.
+  - - `START_HERE.txt`: appended the new Project setup pointer and a superseding checkpoint update pointing to Master Section 36 / commit `afd27a3bcd8ca8635357eff1eb30d1af569eb32d`; commit `d825d1b40052f8f35b0ab71e6d0c2298e80ccbbc`.
+    - - `GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md`: appended Section 12 defining the Project instruction/file hierarchy and snapshot-vs-GitHub sync rule; commit `f171ca5a0bb3b02fab5ad4c41fb0b10455a8197e`.
+     
+      - Each file was reopened on GitHub `main` after its commit. The new Project instructions file was checked at its heading and ending sections; the Master File was read at its true EOF through Section 36; START_HERE was read at its true EOF including its superseding pointer; and the Addendum was read at its true EOF through Section 12. These are documentation/UI verification results, not runtime tests.
+     
+    - No Cloudflare Worker source, OAuth/security configuration, credentials, database, deployment, VPS, Tailscale, Funnel, or network setting was changed. OAuth authenticated tool execution and the separate VPS MCP bridge remain unverified/blocked as recorded earlier.
+  - Current status: documentation system and continuity pointers committed and read back; ChatGPT Project Edit instructions / Project Files setup remains WAITING_FOR_USER because the active Project settings were not edited by this GitHub browser session.
+- Next exact action: User pastes Section 0 of `PROJECT_INSTRUCTIONS.md` into the active ChatGPT Project's Edit instructions field and uploads all four current canonical files under Project Files. At the next task, verify those Project attachments against latest GitHub `main`.
