@@ -187,3 +187,17 @@ Project layout:
 - GitHub main is the durable source of truth. Project Source attachments are snapshots and do not auto-sync.
 
 Current next action: Refresh the three Project Sources from GitHub main if the Project UI is available, and replace the Project Edit instructions with the exact current PROJECT_INSTRUCTIONS.md content. Do not claim those UI updates until visibly completed and verified. Then resume the separate MCP/OAuth investigation from the latest Master Section 40 findings; do not weaken Origin or other OAuth protections without explicit approval.
+
+
+FINAL RESUME POINTER — 2026-12-21
+
+Latest verified GAGAN_LEARNING_AGENT_MASTER.md commit: 7ff3ce5cfcda1b6d2c610cb7019e4daf0ce718dd. This commit appends Section 44, recording the START_HERE update and confirming the previous pointer commit. It is the latest Master checkpoint at this moment.
+
+Latest verified START_HERE.txt commit before this final pointer update: 6966445287777e8bf16311353ae8f10b05967290. This final pointer update must be committed separately and read back after saving.
+
+For the next session:
+1. Read this file, then read the full latest Master File through true EOF.
+2. Read the Continuity Addendum and the short Project Instructions.
+3. Load relevant sections from DETAILED_WORKFLOW_PLAYBOOK.md when needed; it is supplementary, not a fourth Project Source.
+4. Refresh the three Project Source snapshots and paste the current PROJECT_INSTRUCTIONS.md into Project Edit instructions if they have not yet been refreshed in the Project UI.
+5. Resume the separate MCP/OAuth investigation from Master Section 40 evidence. Keep Origin validation and other OAuth protections unchanged without explicit approval.
