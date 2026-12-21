@@ -1080,3 +1080,20 @@ Pre-action: The chat now presents a specific “Reconnect” action. No click ha
 After reconnect, verify in sequence: (1) ChatGPT callback/return and Settings connection state, (2) tools become available in the new chat, (3) agent_status actual tool call and exact result, (4) harmless search_memory, (5) only if required, save a non-sensitive test memory with user consent. Keep skill approval user-gated. Do not infer the tool list from Settings alone. If the same expired-connection card repeats, stop and inspect Cloudflare Worker logs for authorize/token requests before any further retries.
 
 Current status: Settings UI says Connected; chat execution says expired; no agent_status tool call occurred. Fresh Reconnect button visible, not yet clicked. Refresh tools failed twice. Public Worker /health and OAuth metadata are 200; unauthenticated /mcp returns expected 401 challenge. Current Gagan Learning Agent vps registration still has Connect disabled and is not being modified.
+
+34. 2026-12-21 — Fresh Reconnect attempt blocked: app provides no browser setup URL
+
+Action performed (Verified): After Section 33 documented the explicit expired-connection card and pre-action, clicked “Reconnect” in the ChatGPT chat. ChatGPT opened an app connection dialog for “Gagan Learning Agent Test” with a “Connect Gagan Learning Agent Test” button. Clicked that visible Connect button once.
+
+Exact result (Verified via visible desktop accessibility state): ChatGPT displayed the error: “This app does not provide a browser setup URL right now”. The app connection dialog remained visible. No Cloudflare /authorize page opened, no user password prompt appeared, no OAuth callback occurred, and no tool call executed. This is the first concrete ChatGPT-side reconnect error explaining why the chat cannot re-establish the app session through this flow.
+
+Diagnosis refinement: ChatGPT's reconnect action attempted to obtain a browser setup URL for the app, but the app/platform returned none. The exact origin of this response is not yet proven (ChatGPT app registration/connection layer vs OAuth provider setup URL response). Public Worker /health and OAuth metadata remain healthy; this does not rule out a problem in the OAuth authorize URL flow. The Settings Connected indicator is stale/inconsistent with the tool execution layer's expired state. Repeatedly clicking Connect/Refresh without correcting the missing setup URL will not help.
+
+What was not changed: No password or token entered; no login page opened; no callback/token exchange; no Remove/Delete, app recreation, metadata edit, Worker code/deployment/secret, D1/KV, lockout, VPS, Tailscale, Funnel, or security change. No security check was bypassed.
+
+Next exact diagnostics:
+1. Close the error/dialog without deleting or disconnecting the app. Inspect the authorized Cloudflare dashboard only if already signed in, read-only, for Worker request logs around the Connect attempt. Check whether GET /authorize was reached; record method/path/status and safe error text only, never query values containing code/state/client secrets or cookies.
+2. If no Cloudflare dashboard session is available, use the local Box workspace source and package configuration read-only to inspect how the Worker/OAuth provider exposes the authorization URL and whether the MCP OAuth provider's browser setup URL contract is satisfied. Run existing typecheck/tests if source is available. Do not change/deploy code until a specific defect is confirmed.
+3. Keep current Gagan Learning Agent vps app untouched; its Connect remains disabled. Do not create another duplicate app or delete the old Test registration.
+
+Current status: Public Worker health/metadata (Verified); app Settings displays Connected (Verified UI only); actual chat tool session expired (Verified); ChatGPT Reconnect fails with exact “This app does not provide a browser setup URL right now” (Verified); OAuth authorize page/callback/token exchange/MCP initialize/tools/list/agent_status (Pending); VPS bridge (Pending).
