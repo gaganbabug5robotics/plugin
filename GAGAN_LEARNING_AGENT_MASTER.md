@@ -1653,3 +1653,23 @@ Interpretation: altare-learning-mcp is not a verified source match for the deplo
 Changes: Read-only GitHub browsing only. No repository files, Cloudflare resources, Production Worker code, secrets, D1/KV data, OAuth controls, app settings, deployment, VPS, Tailscale, Funnel, or network settings were changed.
 
 Next step: Recover the exact Worker source repository URL or a current source export plus migrations from the original source location. Do not use altare-learning-mcp as a substitute or reconstruct the production database schema from guesses. The narrow Origin:null candidate remains undeployed; full OAuth and authenticated MCP remain Pending.
+
+
+## Section 64 — 2026-12-21 — Isolated local OAuth regression tests for Origin:null candidate
+
+Action performed: Used only the isolated recovered Worker bundle at /workspace/mcp-isolated-test/index.js. Verified SHA-256 380fbff6450659bdc707e400b623cccaf49e003bd1efb0b24d9305b4f2a429c9 and passed an ES-module syntax check. Started a local Wrangler Worker on 127.0.0.1:8787 with synthetic-only MCP_LOGIN_PASSWORD and CONSENT_SECRET values, local D1 database mcp-oauth-local-test, and local KV binding OAUTH_KV. Added the known ChatGPT callback and a loopback callback only to the local test ALLOWED_REDIRECT_URIS setting; no Production setting was changed.
+
+Observed results:
+- Local /health returned HTTP 200.
+- - Local OAuth client registration returned HTTP 201 for a test client using the ChatGPT callback, and a separate test client using a loopback callback.
+  - - Local GET /authorize returned HTTP 200 and rendered the consent/password page for the registered test clients.
+    - - Submitted the local consent form through the browser with synthetic credentials. POST /authorize returned HTTP 302 on the local Worker. A second isolated run used the synthetic password Synthet!c@123#Pass (including !, @, and #) and also returned HTTP 302. This demonstrates that the local form/password path can handle those special characters; it does not validate the user's Production password.
+      - - Local D1 query showed zero outstanding consent handles after the successful local approvals, consistent with one-time handle consumption.
+        - - Local /mcp without an OAuth access token returned HTTP 401, as expected for a protected endpoint.
+          - - Re-ran 11 Origin-gate positive/negative predicate cases: 11/11 passed. Exact same-origin is accepted; Origin:null is accepted only with Sec-Fetch-Site=same-origin, Sec-Fetch-Mode=navigate, and Sec-Fetch-Dest=document; missing/mismatched metadata, cross-site, attacker origin, iframe, and missing Origin are rejected.
+           
+            - Limits / interpretation: The local POST 302 shows the password + consent handler reached its redirect path and the Origin:null predicate had already separately passed the isolated request test recorded earlier. The callback receiver did not capture a code in this browser session, and the authorization-code-to-token exchange, refresh-token rotation, replay rejection, and authenticated /mcp tools/list were not completed. The local D1 schema is test scaffolding only; it is not evidence that the deployed Production D1 schema/migrations match. This is not a complete OAuth end-to-end pass.
+           
+          - Changes: Only isolated local test config and local test state were changed. No Production Worker source, secrets, D1/KV data, OAuth app settings, deployment, or network settings were changed. No real credentials were used in local testing.
+        - Next step: Recover/verify the exact maintainable Worker source repository and its D1 migrations, then complete code exchange, refresh, replay, and authenticated MCP tests against an isolated environment. Only after source provenance and complete positive/negative integration tests pass should the previously approved narrow Origin:null change be considered for Production deployment. Production and ChatGPT MCP connection remain Pending.
+        - 
