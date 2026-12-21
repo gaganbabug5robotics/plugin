@@ -1601,3 +1601,17 @@ Public reachability clarification: A subsequent GET /health with a normal browse
 
 Changes and safety: No Production Worker code, secret, D1/KV data, OAuth/CSRF/password controls, app permissions, deployment, VPS, Tailscale, Funnel or network setting was changed. No password was submitted to Production. Next: add a local D1 binding and schema, exercise the full isolated OAuth consent flow (including single-use handle and redirect validation), and determine the exact protected-resource metadata URL. Then create a separate Cloudflare test Worker only if the source/build path is reproducible. Production change requires exact diff review, complete positive/negative tests, and separate explicit approval.
 
+
+## Section 60 — 2026-12-21 21:16 IST — Pre-action record: local D1-backed OAuth integration test setup
+
+User instruction: “Continue.” User has explicitly approved the narrowly described Origin:null compatibility change for Production, but this is not authorization to bypass other OAuth protections. The previous checkpoint requires a local D1-backed end-to-end test before any Production deployment. No Production change is included in this pre-action record.
+
+Pre-action revalidation: Re-fetched the complete main-branch Master File. Section 59 remains the latest chronological entry. Rechecked Box workspace files: /workspace/cloudflare-worker-active-9840f26e.js is 1,555,584 bytes with SHA-256 ac57f749f857176c0bfba99917bdbbcf5bd68bbaf82564f43298dfe10e374d98; candidate /workspace/mcp-isolated-test/index.js is 1,555,664 bytes with SHA-256 380fbff6450659bdc707e400b623cccaf49e003bd1efb0b24d9305b4f2a429c9. Candidate Node syntax check passed. Candidate contains the Origin:null Fetch Metadata gate and fail-closed HMAC binding check. These remain Box-local artifacts, not Production source.
+
+Read-only setup inspection: /workspace/mcp-isolated-test currently contains index.js, package.json, package-lock.json, wrangler.toml, Wrangler runtime state/logs, and node_modules. Initial generic grep for D1 methods was noisy because the bundle is minified and includes unrelated library methods; no D1 schema or binding has yet been identified from that command.
+
+Planned next action: inspect only the candidate bundle's OAuth handler and environment binding references, identify the exact D1 table/schema operations and route paths, then construct a disposable local D1 database using synthetic test data only. Run deterministic positive/negative consent, one-time handle, redirect, cookie, password and replay tests. No production secret, cookie, token, D1/KV record, user credential, or OAuth state may be accessed. If the bundled handler cannot be safely understood or the D1 schema cannot be reconstructed from code, stop and report the blocker rather than guessing.
+
+Safety boundary: no Cloudflare Production Worker source, secrets, D1/KV data, app registration, OAuth/CSRF/password controls, permissions, deployments, VPS, Tailscale, Funnel, or network settings were changed. No production login/password was submitted. The explicit user approval for the narrow patch does not waive the requirement to test and review the exact deployed diff before deployment.
+
+Status at start: candidate syntax Verified; predicate-only tests 11/11 Verified; Wrangler candidate gate traversal Partial; full local OAuth flow Pending; current source provenance Partial; Production unchanged; authenticated ChatGPT MCP Pending.
