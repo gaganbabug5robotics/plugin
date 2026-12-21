@@ -333,3 +333,8 @@ Latest verified GAGAN_LEARNING_AGENT_MASTER.md commit: d58cfb1 (full SHA to be c
 Verified local results: ESM syntax check passed; 11/11 Origin-gate predicate cases passed; local /health returned 200; local /mcp without token returned 401; local OAuth client registration returned 201; consent page GET returned 200; browser consent/password POST returned 302 using synthetic credentials, including a synthetic password containing !, @, and #; local D1 showed zero outstanding handles after approval. These are partial local results only. Authorization callback capture, code-to-token exchange, refresh rotation, replay rejection, and authenticated MCP tools/list remain unverified. No Production resources or secrets were changed.
 
 Next: recover/verify maintainable Worker source and exact D1 migrations; complete isolated authorization-code/token/refresh/replay/authenticated MCP tests. Do not deploy to Production yet. Preserve Origin, HMAC cookie, password, one-time handle, redirect, scope, replay, and CSRF protections. Production and ChatGPT connection remain Pending.
+
+
+POINTER SHA CLARIFICATION — 2026-12-21
+
+The Master File commit referenced immediately above as d58cfb1 has full SHA d58cfb1ceabe3622893dd48599dc498e750327da, independently verified on its GitHub commit page. The START_HERE pointer update is commit d2d4253963e898f41731f1c3023a1acbfec5dc5e. This clarification supersedes the phrase “full SHA to be confirmed” in the preceding pointer. OAuth end-to-end remains Pending.
