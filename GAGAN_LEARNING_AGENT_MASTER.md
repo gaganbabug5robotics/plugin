@@ -1238,3 +1238,24 @@ This follow-up records the separate GitHub commits for all documentation updates
                                  
                                 - **Status:** This continuation's read-only checks are recorded. No OAuth/MCP end-to-end success is claimed.
                                 - 
+
+
+## 40. 2026-12-21 — Expanded remediation checks and current blocker
+
+The user authorized identifying gaps, updating the repository, testing, and iterating until the MCP problem is solved. This instruction does not waive the existing approval boundary for OAuth/CSRF security changes, credentials, or production deployment.
+
+At this preflight, START_HERE, the Master File, and the Continuity Addendum were fetched from GitHub main. Their blob SHAs were respectively 166f5cae07efd1e6ebdb34720a7e63bfac433403, 548a0f973f23be2bfedd81d35569a67e46358238, and 5953f7ddf45873be46cecb2bc9eebe82871a92af. The Master File currently begins with Section 25 before its title, and Section 39 has indentation drift. The Addendum contains an earlier statement that the title/chronology repair was completed, which conflicts with the current Master File read-back. No historical content was moved or deleted in this continuation.
+
+Cloudflare production currently identifies Worker gagan-learning-agent-mcp version 1b1fe500 as Active. Its deployment source is Dashboard, not a GitHub commit. The code editor displays a bundled index.js in a cross-origin editor frame; it does not provide a trustworthy source repository or commit identity. The Box workspace /workspace/gagan-learning-cloudflare has no Git metadata. GitHub repository searches in both linked accounts did not identify a source repository for this Worker. This remains a source-provenance blocker.
+
+The Box workspace copy contains src/index.ts, three D1 migrations, package.json and a backup source file. package.json defines dev, deploy and typecheck only; no test script or test/spec files were found. npm run typecheck completed successfully with tsc --noEmit, exit status 0. This verifies only the Box workspace copy, not the active production bundle.
+
+The ChatGPT Settings page for Gagan Learning Agent Test still showed the MCP URL and a Connected date. Clicking Refresh tools returned the visible error Couldn't update the app. Try again. The chat Call Agent Status Tool still showed Your Gagan Learning Agent Test connection has expired. The latest Cloudflare Observability view showed 10 success events and 0 error events in the last hour, with the visible events being GET requests for OAuth metadata/health; no fresh authorization POST or authenticated MCP call was observed. Therefore Refresh tools failure has not yet been tied to a Worker request, and no authenticated MCP tool execution is verified.
+
+Public read-only checks returned valid OAuth authorization-server metadata, protected-resource metadata, and /health JSON. The authorization metadata advertises /authorize, /oauth/token, /oauth/register, authorization_code and refresh_token grants, S256 PKCE, and the mcp:access/offline_access scopes. These discovery responses do not prove login, callback, token exchange, authenticated initialize, tools/list or agent_status.
+
+No Worker code, OAuth security control, secret, database, app registration, deployment, VPS, or network setting was changed. The attempted GitHub Contents API append to this Master File was rejected with HTTP 403 Resource not accessible by integration; no commit resulted from that attempt. The failed write was not retried using the same API method.
+
+Next exact action: establish an authenticated, trustworthy source export or Git repository for the deployed Worker, then add isolated regression tests for redirect allowlisting, consent cookie binding, one-time handle replay/expiry, password handling, scope validation, and Origin/CSRF checks. Do not change Origin validation or other OAuth protections without a specific user approval after reviewing the security trade-off. Do not deploy without separate approval. Repair Master File chronology/formatting only through a complete-content-safe append-only procedure, then update START_HERE with the newest verified Master commit.
+
+Status: Typecheck of the Box workspace copy passed. Production source provenance, ChatGPT reconnect, authenticated MCP operation, automated regression tests, and documentation correction remain pending.
