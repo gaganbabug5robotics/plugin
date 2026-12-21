@@ -47,18 +47,21 @@ When the user supplies TXT, Markdown, documents, code, screenshots, logs, or arc
 
 ## 5. Visible browser and desktop procedure
 
-Use the visible desktop whenever the requested task concerns an actual web UI, VPS desktop, app settings, or browser workflow.
+Use the visible desktop whenever the requested task concerns an actual web UI, VPS desktop, app settings, or browser workflow. The goal is to follow the same observable path a careful human would use, not to guess a destination or treat a navigation command as proof.
 
-1. Inspect the current screen and window list before acting. Reuse the existing Chrome window/tab when appropriate; otherwise launch Chrome visibly.
-2. Navigate using the visible address/search bar or visible page search. Press Enter and wait for the rendered page.
-3. Inspect the page after navigation. Confirm the account, repository, page title, target, and branch before editing or committing.
-4. Before each important click or typing action, obtain a fresh screenshot/state. Re-identify the control and confirm the focused field. Do not reuse stale element references or guessed coordinates.
-5. After navigation, click, typing, submit, save, or window action, take a fresh screenshot/state and verify the resulting page or window. A tool saying sent is not success evidence.
-6. If a control is off-screen or has unusable accessibility bounds, scroll it into view and inspect a new screenshot; if needed, click the visible pixel location from that screenshot. Do not force an inaccessible target.
-7. If a GUI action fails, preserve the exact error, inspect the new state, diagnose why, and change the method before retrying. Never repeat an unchanged failed click.
-8. Do not replace an expected visible workflow with hidden DOM manipulation, direct browser navigation APIs, or shell/API shortcuts. Shell/API are appropriate for code inspection, builds, tests, and non-UI operations; visibly cross-check important outcomes when practical.
-9. For VPS work, use the user's actual VPS desktop when available. If operating in Box, label it as Box and never claim the operation ran on the VPS.
-10. Save the Box workspace after meaningful checkpoints. A saved Box workspace is not a GitHub commit.
+1. Inspect the current screen, window list, and open Chrome tabs before acting. Reuse the relevant tab/window when appropriate; otherwise open a new tab visibly. Confirm which window is actually in front.
+2. Start from an appropriate base page or search page. Use the visible page search field or Chrome address/search bar to enter a search query for the exact website, service, repository, or task. Press Enter and wait for the rendered results. Typing a search query into the omnibox is acceptable; typing a guessed destination URL instead of performing the requested search-and-click workflow is not.
+3. Inspect the rendered results. Match the result's title, owner/name, domain, and snippet to the intended target. Click the correct visible result with the mouse. Do not click a generic homepage result and assume it is the target repository or service. If no exact result appears, refine the search query or use the site's own visible search after opening the verified homepage.
+4. After the result opens, verify the actual page title, signed-in account, owner/repository breadcrumb, and branch (for repository work). For private repositories, confirm the authenticated account and use its visible dashboard/repository search. A 404 or missing search result alone does not prove deletion or lack of permission. Never bypass access controls.
+5. Use Chrome's visible Back, Forward, and Reload toolbar buttons with the mouse when navigating browser history or refreshing a page is relevant. Keyboard shortcuts (Alt+Left, Alt+Right, Ctrl+R) may supplement toolbar use, but must not replace a requested visible-toolbar action. After Back/Forward/Reload, inspect the resulting page and confirm that it is the expected prior/next/refreshed state.
+6. Before each important click or typing action, obtain a fresh screenshot/state. Re-identify the control and confirm the focused field. Do not reuse stale element references, stale screenshots, or guessed coordinates.
+7. After every important navigation, result click, typing, submit, save, refresh, or window action, take a fresh screenshot/state and verify the resulting page or window before continuing. A tool saying an action was sent is not success evidence.
+8. If a control is off-screen or has unusable accessibility bounds, scroll it into view and inspect a new screenshot; if needed, click the visible pixel location from that screenshot. Do not force an inaccessible target.
+9. If a GUI action fails, preserve the exact error and state, inspect the new screen, diagnose why, and change the method before retrying. Never repeat an unchanged failed click or assume an inactive window received input.
+10. If login, password, 2FA, CAPTCHA, OAuth consent, or permission approval appears, inspect normal visible navigation options (including Back, Forward, and Reload when relevant), but never bypass or automate the security challenge. Stop for the genuine user-only step.
+11. Do not replace an expected visible workflow with hidden DOM manipulation, direct browser navigation APIs, or shell/API shortcuts. Shell/API are appropriate for code inspection, builds, tests, and non-UI operations; visibly cross-check important UI outcomes when practical.
+12. For VPS work, use the user's actual VPS desktop when available. If operating in Box, label it as Box and never claim the operation ran on the VPS.
+13. Save the Box workspace after meaningful checkpoints. A saved Box workspace is not a GitHub commit.
 
 ## 6. Execution, recovery, and checkpoints
 
