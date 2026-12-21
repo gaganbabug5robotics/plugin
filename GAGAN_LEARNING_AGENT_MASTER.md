@@ -1673,3 +1673,20 @@ Observed results:
           - Changes: Only isolated local test config and local test state were changed. No Production Worker source, secrets, D1/KV data, OAuth app settings, deployment, or network settings were changed. No real credentials were used in local testing.
         - Next step: Recover/verify the exact maintainable Worker source repository and its D1 migrations, then complete code exchange, refresh, replay, and authenticated MCP tests against an isolated environment. Only after source provenance and complete positive/negative integration tests pass should the previously approved narrow Origin:null change be considered for Production deployment. Production and ChatGPT MCP connection remain Pending.
         - 
+
+
+## Section 65 — 2026-12-21 — Additional source recovery probes after local regression tests
+
+Action performed: Continued read-only source recovery. Checked the connected GitHub accounts for repositories/code matching gagan-learning-agent-mcp, MCP_LOGIN_PASSWORD, and the Worker OAuth implementation. Opened the public profile gaganbabug4dsainc-debug; its visible public repositories were LORA, apk, and GitHub-APK-Project. The known path gaganbabug4dsainc-debug/Project- returned GitHub Page not found in the current browser session. The gaganbabug5robotics account's visible repositories include plugin and the previously inspected altare-learning-mcp; neither is verified as the Cloudflare Worker source. Search results for the project-specific Worker identifiers did not identify a matching source repository. These are bounded account/search observations, not proof that no private repository exists elsewhere.
+
+Public deployment path probes from the Box shell:
+- GET /index.js.map → HTTP 404
+- - GET /src/index.ts → HTTP 404
+  - - GET /wrangler.jsonc → HTTP 404
+    - - GET /migrations/0001_init.sql → HTTP 404
+     
+      - Interpretation: The deployed Worker does not publicly expose its source map, TypeScript source, Wrangler configuration, or migration file at these guessed static paths. The 404s do not establish that the source or migrations are absent from the Cloudflare dashboard, a private repository, or another workspace. Do not treat the guesses as canonical paths.
+     
+    - Changes: Read-only GitHub and public Worker URL probes only. No Production Worker code, secrets, D1/KV data, OAuth controls, app registration, permissions, deployment, VPS, Tailscale, Funnel, or network settings were changed. The local candidate and synthetic local test environment remain isolated from Production.
+  - Next step: Recover the exact source repository URL or ask the user to provide a current Worker source export and original D1 migrations. Until then, do not infer the deployed schema from the minified bundle or continue destructive/DB-dependent tests. Keep the Origin:null patch candidate-only. Complete code/token/refresh/replay/authenticated MCP tests only after trusted source and migrations are available. Production and ChatGPT MCP remain Pending.
+  - 
