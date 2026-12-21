@@ -1553,3 +1553,16 @@ Documentation write status: This Section 56 is currently a draft in the GitHub w
 Current status: Live Origin:null  HTTP 403 diagnosis Verified. Cookie-binding result Pending because its value is redacted. Current production source provenance Partial; maintainable source/source map Missing. Safe compatibility fix Proposed only; automated regression tests Missing; production change/deployment Not performed and requires explicit approval after review. Authenticated ChatGPT MCP remains Pending.
 
 Next exact action: Finish the documentation commit/read-back. Then recover maintainable source from a trusted origin or establish a reproducible source tree, implement isolated positive/negative regression tests for Origin and cookie-binding behavior, and review the precise compatibility change. Do not deploy or weaken security checks without a separate explicit approval.
+
+
+## Section 57 — 2026-12-21 — Pre-action record: isolated Origin-null compatibility regression harness
+
+User request: “Continue.” Scope interpreted as continuing safe diagnosis and isolated testing only. This does not authorize a Production Worker deployment or weakening existing security controls.
+
+Pre-action evidence: Re-read latest main-branch START_HERE.txt, PROJECT_INSTRUCTIONS.md, GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md, and full Master File. Current Master File blob SHA before this append: 321cdff05c2a4d5e9449669997aaad5ab3839594. Existing latest Section 56 records Cloudflare Observability evidence for POST /authorize returning 403 with Origin:null, Sec-Fetch-Site:same-origin, Sec-Fetch-Mode:navigate, Sec-Fetch-Dest:document. Cookie header value is redacted; HMAC cookie match remains unknown. Active Production Worker is version 3882e31b. Original maintainable source/source map is not recovered; old bundle is not proven equivalent to active production version.
+
+Planned isolated action: Build and run a disposable local Node.js test harness in the Box workspace to test a candidate request-admission predicate only. The candidate must preserve exact same-origin Origin behavior; allow Origin:null only when Fetch Metadata exactly matches the observed same-origin/navigation/document tuple AND the per-handle HMAC cookie validates; reject missing/invalid cookie, cross-site, non-navigation, mismatched non-null Origin, and missing metadata. This harness is a design-level regression test, not the actual Worker source, not a test of the deployed Worker, and not proof that the cookie is present in the real failing browser request.
+
+Safety boundary: No production source, secrets, D1/KV data, OAuth state, CSRF controls, app settings, Worker deployments, VPS, Tailscale, Funnel, or network configuration will be changed. Do not deploy any patch. If the harness passes, report only that the isolated predicate tests pass and continue seeking the trusted current source and cookie-path evidence.
+
+Pre-action status: Isolated test harness not yet created or run. Next action: implement the disposable test harness with deterministic positive/negative cases and record exact results after execution.
