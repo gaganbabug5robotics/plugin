@@ -126,3 +126,8 @@ Credentials must never be committed to GitHub or placed in chat, screenshots, lo
 Keep endpoint reachability separate from end-to-end authentication proof. HTTP 200 health/metadata and HTTP 401 from unauthenticated /mcp are backend checks only. OAuth is verified only after fresh Connect, private login, consent, callback, token exchange, authenticated MCP initialize/tools/list, and a successful safe tool call. Then verify persistent memory save/search and VPS bridge separately.
 
 Mandatory GitHub save verification: review the visible appended text, commit to main, reopen the exact committed file, and confirm both the complete new content and commit SHA. If any stage fails, record Pending and preserve the recovery point; never claim success based only on typing or clicking Commit.
+
+
+## 12. ChatGPT Project instructions and canonical file hierarchy (2026-12-21)
+
+Use `PROJECT_INSTRUCTIONS.md` as the detailed operating contract and paste only its Section 0 into the active ChatGPT Project's Edit instructions field. Keep `START_HERE.txt` as the short session bootstrap, `GAGAN_LEARNING_AGENT_MASTER.md` as the append-only chronological source of current task state, and this Addendum as the durable continuity/safety policy. Add all four current files to Project Files for convenient context. Project File attachments are snapshots, not automatic GitHub sync; check the authenticated latest `main` branch at every new task and refresh local Project attachments when needed. Preserve older records and resolve stale pointers using the newest verified Master File entry and GitHub commit evidence.
