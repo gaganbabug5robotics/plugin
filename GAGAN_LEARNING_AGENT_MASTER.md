@@ -1049,3 +1049,20 @@ Current diagnosis refined: The Test app OAuth connection is represented as conne
 Next read-only diagnostics: Check only public, non-secret Worker endpoints in the same browser session: /health, /.well-known/oauth-authorization-server, and /.well-known/oauth-protected-resource/mcp. Record HTTP/status/body metadata only; do not include secrets, authorization headers, cookies, tokens, or private D1 contents. If these are healthy, treat that only as public reachability/metadata evidence, not MCP authentication proof. The unauthenticated /mcp endpoint may return the expected 401 OAuth challenge; do not interpret that as failure. After public checks, inspect safe Worker logs/metrics if an authorized Cloudflare dashboard session is available, filtering all credential material. Do not alter code, secrets, OAuth security, or app registrations until a concrete error is identified.
 
 Current status: Test app Connected in ChatGPT UI (Verified); Refresh tools failed twice with identical message (Verified); MCP initialize/tools/list/agent_status still Pending; current separate vps app Connect remains disabled; VPS bridge remains unverified. No credential or backend/security setting changed.
+
+32. 2026-12-21 — Public Worker endpoints healthy; unauthenticated MCP challenge confirmed
+
+Read-only public endpoint checks from the Box shell using curl (no credentials, no Authorization header, no cookies):
+- GET /health → HTTP 200; body {"ok":true,"service":"Gagan Learning Agent MCP","authentication":"OAuth 2.1"}.
+- GET /.well-known/oauth-authorization-server → HTTP 200; valid metadata included issuer, /authorize, /oauth/token, /oauth/register, mcp:access/offline_access scopes, authorization_code/refresh_token grants, S256 PKCE, and client metadata document support.
+- GET /.well-known/oauth-protected-resource/mcp → HTTP 200; resource is the /mcp endpoint, authorization server is the Worker issuer, scope mcp:access, bearer method header.
+- GET /mcp without credentials → HTTP 401, with WWW-Authenticate: Bearer realm="OAuth", resource_metadata pointing to /.well-known/oauth-protected-resource/mcp, scope="mcp:access". This is the expected protected-resource challenge for an unauthenticated request, not a server failure.
+- Cloudflare response headers identified server: cloudflare. No secret-bearing response data was requested or stored.
+
+Browser observations corroborated /health and both metadata endpoints by rendering their JSON bodies. Browser navigation to /mcp produced net::ERR_HTTP_RESPONSE_CODE_FAILURE because the endpoint returned a non-2xx status; the shell curl check established the exact HTTP 401 and expected OAuth challenge.
+
+Diagnosis refinement: The Worker is publicly reachable and its OAuth discovery metadata is served correctly. This does not prove authenticated OAuth token exchange or MCP initialize. Since ChatGPT's Refresh tools failed twice while the public metadata endpoints are healthy, the likely fault boundary is now narrowed to authenticated MCP discovery/ChatGPT app refresh or platform-side behavior, but the root cause is not proven. Do not infer Worker health = MCP success.
+
+Next step: If an authorized Cloudflare dashboard session is already available, inspect recent Worker request/error logs around the two Refresh tools attempts and correlate by timestamp/status/path, filtering credentials and all Authorization/cookie/token values. If no authorized session is available, do not ask for credentials in chat; instead proceed with a safe ChatGPT “Try in chat” read-only tool-list/agent_status check only if the app exposes tools. Do not invent an OAuth token or call protected /mcp without a real authorized credential. No code/config/secret/deployment/security changes are authorized by these results.
+
+Current status: Public Worker health and OAuth metadata (Verified); unauthenticated MCP challenge (Verified expected 401); Test app connected in ChatGPT UI (Verified); Refresh tools failure twice (Verified); authenticated MCP initialize/tools/list/agent_status (Pending); current vps app Connect disabled (Verified); VPS bridge (Pending).
