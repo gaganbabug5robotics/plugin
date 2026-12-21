@@ -1373,3 +1373,16 @@ The final lines contain the completion-report verification rule. This corrects t
 **Unchanged / Pending:** No Project Instructions, Addendum, START_HERE, or Project UI attachment/instructions content has been changed in this step. No OAuth/MCP, runtime, security-control, credential, production, database, VPS, Tailscale, Funnel, or network operation was performed. Runtime tests are not applicable to this procedural Markdown edit.
 
 **Status:** Playbook Section 5 update **Completed / Verified**. Project Instructions update, final Master/START_HERE synchronization, and Project UI refresh remain **Pending**.
+
+
+## 48. 2026-12-21 — Project Instructions browser procedure update verified
+
+**Action completed — Verified:** Updated `PROJECT_INSTRUCTIONS.md` step 5 through the visible GitHub Upload files workflow, preserving the rest of the file. Commit: `7184761efdc780b2e942c5caee084414de65dcf8` (`Require exact search and visible browser navigation`). The prepared local copy was `/workspace/PROJECT_INSTRUCTIONS.md` and was uploaded from `/home/user/Desktop/PROJECT_INSTRUCTIONS.md`.
+
+**Independent read-back and character check — Verified:** Fresh fetch from `main` returned blob SHA `900f116c0fa7a871b2603441441d233aab35e4c5`. Exact content length is 7,624 characters (7,664 bytes), 38 lines. This is below the 8,000-character hard limit and within the 7,700-character target. Step 5 now mandates visible search for the exact target, inspection and click of the matching result, verification of account/repository/branch, visible Chrome Back/Forward/Reload toolbar use when relevant, fresh screenshots after important actions, and no security bypass.
+
+**Next bounded action:** Append a distinct permanent clarification to `GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md` because the existing Section 10's broad human-like rule does not explicitly state exact search-result matching/clicking or the Chrome toolbar Back/Forward/Reload requirement. Preserve the existing Addendum history and append at its true EOF. Then append the verified result to Master and commit/read it back. After the Master SHA is verified, update START_HERE separately with that SHA.
+
+**Unchanged / Pending:** Addendum and START_HERE are unchanged. Project Source snapshots and Project Edit instructions have not yet been refreshed. MCP/OAuth remains untested in this continuation. No runtime/security/production/VPS/network change was performed; no runtime test applies to this Markdown-only edit.
+
+**Status:** Project Instructions update **Completed / Verified** at 7,624 characters. Addendum clarification, Master/START_HERE synchronization, Project UI refresh, and MCP/OAuth continuation remain **Pending**.
