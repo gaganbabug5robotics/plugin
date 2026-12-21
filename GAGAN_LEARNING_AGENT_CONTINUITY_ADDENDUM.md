@@ -131,3 +131,16 @@ Mandatory GitHub save verification: review the visible appended text, commit to 
 ## 12. ChatGPT Project instructions and canonical file hierarchy (2026-12-21)
 
 Use `PROJECT_INSTRUCTIONS.md` as the detailed operating contract and paste only its Section 0 into the active ChatGPT Project's Edit instructions field. Keep `START_HERE.txt` as the short session bootstrap, `GAGAN_LEARNING_AGENT_MASTER.md` as the append-only chronological source of current task state, and this Addendum as the durable continuity/safety policy. Add all four current files to Project Files for convenient context. Project File attachments are snapshots, not automatic GitHub sync; check the authenticated latest `main` branch at every new task and refresh local Project attachments when needed. Preserve older records and resolve stale pointers using the newest verified Master File entry and GitHub commit evidence.
+
+
+## 2026-12-21 — Evidence-based desktop close and recovery-loop reinforcement
+
+**Permanent operating rule:** For desktop/window actions, inspect a fresh screenshot and current window state immediately before acting. Identify the actual visible target control (including its title-bar position) rather than clicking an approximate point based on an older screenshot or a guessed window layout. After a close action, inspect the window list/screen again and confirm the target window is absent. A tool response saying only “sent” is not success evidence.
+
+**Observed case:** The Xfce “Open Files (on main)” popup was initially still open after clicks landed below its actual top-right X. A fresh screenshot then showed the true X at approximately (827, 161) in that screenshot. Clicking it produced the explicit result “closed a window; menu closed” and brought the GitHub Master File editor to the front. The popup close is Verified; the earlier clicks are recorded as failed attempts, not success.
+
+**Recovery-loop reinforcement:** When an action fails, preserve the last verified checkpoint, obtain new evidence, identify what was wrong, change the action method using that evidence, retry within the task's safety/approval boundary, and independently verify the result. Do not repeat an unchanged failed action or redo already verified work. Stop only at a genuine blocker, security boundary, or required user approval.
+
+**Validation:** The popup disappearance was confirmed by the desktop tool's returned state identifying the GitHub editor as the front window and reporting the popup closed. The Master File chronology records the same event. Future desktop actions must use fresh-state verification.
+
+**Status:** This durable rule is appended here. Commit and independent read-back verification are required before marking this Addendum update Saved / Verified.
