@@ -980,3 +980,22 @@ Next actions:
 Security and unchanged state: No passwords, tokens, cookies, OAuth codes, or secret values were entered or recorded. No Remove/Delete, app metadata edits, Worker deployment/config/secret changes, ENABLE_LOCKOUT change, D1/KV mutation, VPS/Tailscale/Funnel/network change, or security bypass occurred in this review. The exposed test string remains compromised and must never be reused.
 
 Status: PARTIAL. Historical Test app success and later expiry are verified from actual ChatGPT chats; current vps app Connect disabled and missing tool discovery are verified; exact disabled-Connect root cause and current OAuth session remain unknown. Commit/read-back of this Section 26 and the follow-up START_HERE checkpoint are pending.
+
+27. 2026-12-21 — START_HERE checkpoint synchronized; current recovery path narrowed
+
+Documentation follow-through — Verified:
+- START_HERE.txt was updated with the current resume checkpoint, the historical successful Gagan Learning Agent Test evidence, its later expired-connection prompt, and the distinction from the current Gagan Learning Agent vps app.
+- GitHub commit message: “Revise app connection diagnostics and next steps”. Commit SHA: e4eb384bb9b49e209b5d5f05ef996716c7fb313f.
+- Reopened START_HERE.txt on main and read back the appended checkpoint. The exact Master File SHA a4ea997e36fd7ff7b553fd2a0955950b70e74f13 and app-specific status were present. START_HERE synchronization is therefore committed and verified.
+- Master File Section 26 was committed in a4ea997e36fd7ff7b553fd2a0955950b70e74f13 and read back at the true EOF. Section 25 from commit e8c9a64d17028a81634ab51ed61c76893aebd8b8 remains visibly before the original document title; Section 26 explicitly records this placement error and the actual prior-chat evidence. Do not hide or silently erase this history.
+
+Current app diagnostics — Verified:
+- After reopening the exact current app settings URL, the “Gagan Learning Agent vps” Connect button remained disabled.
+- Clicking “View details” opened its public app listing. Visible fields: “Your cloud plugin”; “By Gagan”; description “Personal AI memory and skills assistant”; category “Other”; version “1.0.0”; Website “Unavailable”; “Try in chat”. The page exposed no error message, OAuth diagnostic, or supported reconnect control.
+- Therefore current app listing is visible and selectable, but the exact cause of disabled Connect remains unknown. No Remove, Delete, Edit, or Reconnect action was taken.
+
+New recovery hypothesis, clearly marked unverified: Because the older distinct “Gagan Learning Agent Test” app had real successful tool calls and later explicitly showed an expired connection/reconnect prompt, its own supported reconnect path may be a better controlled recovery candidate than deleting/recreating the current vps app. This is only a hypothesis about recovery priority, not proof the old app is currently reconnectable or that its configuration is still valid. Inspect its own settings page read-only first; do not initiate consent, submit credentials, or modify either app until the exact current UI state is observed and any user-only approval is obtained.
+
+Next exact action: Open the old Test app's own Settings detail page using its known app id plugin_asdk_app_6b282d29b4f481919b71853c62fa0c68. Inspect whether its connection state presents a supported Reconnect action or another explicit status. Do not click Remove/Delete, do not change app metadata, and do not reuse an old OAuth URL/state. If a supported Reconnect action is visible, capture its state first and proceed only within the approved fresh OAuth flow; user privately handles any required password/2FA/CAPTCHA.
+
+Current status: PARTIAL. Repository instructions and available relevant chat history were reviewed; Master File and START_HERE are committed and independently read back. Current vps app Connect remains disabled. Historical Test app success and later expiry are verified. Current OAuth session, old Test app reconnectability, and current backend tools remain pending. No Worker/VPS/security/secret settings changed.
