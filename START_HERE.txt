@@ -114,3 +114,7 @@ The previous resume pointers above are historical. The latest Master File is now
 
 FINAL MASTER CHECKPOINT — 2026-12-21
 The latest Master File is now `GAGAN_LEARNING_AGENT_MASTER.md` commit `131d790db9b8ead3acd40d22c974fd5bf3ea3a24`, with Section 37 at the true EOF. This supersedes the earlier Section 36 / `afd27a3bcd8ca8635357eff1eb30d1af569eb32d` pointer above. Start each new task by checking GitHub main for any later commits.
+
+
+LATEST CHECKPOINT UPDATE — 2026-12-21
+The latest Master File entry is Section 38, committed as dc5e1699d4d88a89bf2609ca657afa531e986f99. It records the user's clarification that PROJECT_INSTRUCTIONS.md must contain only the ordered working procedure, while START_HERE.txt, GAGAN_LEARNING_AGENT_MASTER.md, and GAGAN_LEARNING_AGENT_CONTINUITY_ADDENDUM.md are the three Project Sources. Read the latest main branch before relying on this pointer.
