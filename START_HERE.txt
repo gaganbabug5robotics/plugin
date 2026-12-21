@@ -88,3 +88,17 @@ Current Gagan Learning Agent vps app: Connect remains disabled after refresh. It
 Historical Gagan Learning Agent Test app: Actual prior chats prove agent_status, search_memory, and propose_skill (unapproved) succeeded. A later chat showed that its connection expired and asked to reconnect. The app is distinct from current Gagan Learning Agent vps. Next exact step is to inspect the old Test app's own Settings detail page read-only for its current connection state; do not click Reconnect until the visible state and required user approval are established. Do not reuse stale OAuth URLs/state or the exposed password.
 
 Current OAuth for the vps app is still not verified: callback, token exchange, authenticated MCP initialize, notifications/initialized, tools/list, agent_status remain pending. Keep VPS bridge separate from Worker MCP testing.
+
+LATEST VERIFIED CHECKPOINT — 2026-12-21
+
+Master File latest commit: 15adb35e17bc0a04c73f37ce12975aad2efea29a. Section 35 is at the true EOF and was read back after commit. It contains the verified Cloudflare log evidence and code-level Origin check finding.
+
+Root cause evidence:
+- Cloudflare log: ChatGPT POST /mcp tools/call agent_status arrived without an Authorization header; Worker returned HTTP 401. No tool code executed.
+- Earlier OAuth GET /authorize returned HTTP 200. The corresponding consent POST /authorize returned HTTP 403 with Origin: null. Cloudflare log also showed Sec-Fetch-Site: same-origin and a cookie header (value redacted).
+- Local source /workspace/gagan-learning-cloudflare/src/index.ts explicitly rejects missing or non-exact Origin before validating the HMAC consent cookie and one-time handle. `npm run typecheck` passed. No tests script exists and workspace has no git metadata.
+- ChatGPT reconnect UI for Gagan Learning Agent Test displayed “This app does not provide a browser setup URL right now”. Do not claim a usable OAuth session. Current Gagan Learning Agent vps app remains a separate registration with Connect disabled.
+
+Security boundary: Do NOT disable/remove Origin validation or deploy a change that accepts Origin:null without user approval and security review. Proposed narrowly scoped compatibility path must retain strict rejection for foreign/missing Origins and require a validated same-origin Fetch Metadata signal plus HMAC-bound one-time consent cookie/handle, correct password, strict redirect/scope checks, and atomic consumption; test CSRF/forgery/replay cases first. Ask the user before modifying this security control. No Worker code, secret, deployment, D1/KV, lockout, VPS, Tailscale, Funnel, or network configuration has been changed.
+
+Next step: Obtain explicit user approval for a narrowly scoped Origin:null compatibility change after explaining that it changes a security validation rule. If not approved, do not modify security logic; continue only read-only diagnosis of the ChatGPT app's missing browser setup URL. After approved code change, run regression tests and typecheck, review diff, then obtain deployment approval if needed. After fresh OAuth succeeds, verify token exchange, authenticated initialize, tools/list, agent_status, memory search/save, and VPS bridge separately.
