@@ -1319,3 +1319,16 @@ The final lines contain the completion-report verification rule. This corrects t
 **Scope unchanged:** No Source content other than this Master record was modified yet; START_HERE still needs a separate resume-pointer update after this Master commit is verified. No code, OAuth/Origin control, credentials, Worker, deployment, database, VPS, Tailscale, Funnel, or network configuration was changed. The Addendum was not changed because its existing permanent rules already cover this workflow.
 
 **Next exact action:** Commit this Master entry and read it back; then update START_HERE in a separate commit with the verified Master SHA. Do not add the playbook as a fourth Project Source; the three Source files remain unchanged in role.
+
+
+## 44. 2026-12-21 — START_HERE resume-pointer update verified
+
+**Action completed:** Updated `START_HERE.txt` through the authenticated GitHub upload UI. Commit: `6966445287777e8bf16311353ae8f10b05967290` (Update resume pointer to verified Master and playbook commits).
+
+**Independent read-back — Verified:** The latest `START_HERE.txt` raw content includes Master commit `cd1aceaaaa627c7c543c3f4640d992143f302991`, Playbook commit `ba33f1e28c401e4d15a44171f832e9642e79afa0`, and Project Instructions commit `144dbf0eee472d21e26f118c661a5ef683710780`. It explicitly preserves only the three Sources and describes the playbook as a supplementary GitHub reference, not a fourth Source.
+
+**Project UI status:** GitHub files are updated, but this does not automatically refresh Project Source attachments or the Project Edit instructions field. Those UI updates remain pending until visibly performed and verified.
+
+**Scope:** Addendum remains unchanged because no missing permanent rule was identified. No runtime tests apply to this documentation task. No app, OAuth/security control, credential, Worker, deployment, database, VPS, Tailscale, Funnel, or network setting was changed.
+
+**Next exact action:** Commit this Master record, verify its new SHA and true-EOF content, then update START_HERE one final time with that verified Master SHA and read it back. After that, refresh the Project's three Source snapshots and Edit instructions if the Project UI is accessible; otherwise report the exact user-facing refresh steps as Pending.
